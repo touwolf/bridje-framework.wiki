@@ -57,6 +57,7 @@ When a component is created sometimes you'll need to do some work with it upon i
 ```java
 import org.bridje.ioc.Component;
 import org.bridje.ioc.Inject;
+import javax.annotation.PostConstruct;
 
 @Component
 class OtherComponent
