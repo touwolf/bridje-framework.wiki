@@ -75,6 +75,23 @@ class OtherComponent
     }
 }
 ```
+All components must have a default constructor otherwise the component cannot be created. The framework will treat any component without a default constructor as if it does not exists.
+
+```java
+import org.bridje.ioc.Component;
+import org.bridje.ioc.Inject;
+
+@Component
+class OtherComponent
+{
+    public OtherComponent(String str)
+    {
+        // This component cannot be created as it does not have a default constructor, a call to
+        // Ioc.context().find(OtherComponent.class) will result in null
+        // And injection will not work either @Inject OtherComponent comp; will result in null as well.
+    }
+}
+```
 
 # Services
 
@@ -211,4 +228,44 @@ class MyComponent2 implements MyService
 
 A lower priority number means a higher priority component, in this example MyComponent1 will be injected before the MyComponent2, if priority annotation is not present then the default priority is Integer.MAX_VALUE, wich means that the components with no priority will be the last to be injected.
 If you have several components implementing the same service and you like to inject only one, then only the higher priority component will be injected, if several components have the same priority the injected component is not determined. this means that if you must especify the priority of the component to a lower number than the other components providing the same service if you what this component to be the default one for that service.
+
+# Contexts
+
+Al the work of the frameworks happeds in a context, a context is the container in wich components are created an mapped to each other. the default context is named the APPLICATION context and it can be obtained with the Ioc.context() method.
+```java
+IocContext appContext = Ioc.context();
+```
+
+The context may be injected also on any component like this.
+```java
+@Component
+class MyComponent
+{
+    @Inject
+    private IocContext appContext;
+}
+
+```
+
+## Scopes and Child Contexts
+All context have scope, the scope determines witch components the context may handle, the default context is the APPLICATION scope context, only one APPLICATION context may exists as there is no way to create another. but you may create as many scopes as you whant, and as many context as you whant for this scopes. 
+
+The @Component annotation can especify on witch scope this component must be created.
+```java
+@Component(scope = "SOMESCOPE")
+class SomeComponent
+```
+
+This component will not be available from the APPLICATION scope context. witch means that a child context must be created with the SOMESCOPE scope, as this.
+
+```java
+IocContext childContext = Ioc.context().createChildContext("SOMESCOPE");
+// or
+@Inject
+private IocContext appContext;
+....
+IocContext childContext = appContext.createChildContext("SOMESCOPE");
+....
+SomeComponent someComp = childContext.find(SomeComponent.class);
+```
 
