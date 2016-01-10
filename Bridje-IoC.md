@@ -218,13 +218,13 @@ class MyComponent1 implements MyService
 class MyComponent2 implements MyService
 
 @Inject
-private Service[] serv;
+private MyService[] serv;
 // or with list
 @Inject
-private List<Service> serv;
+private List<MyService> serv;
 // or with set
 @Inject
-private Set<Service> serv;
+private Set<MyService> serv;
 
 ```
 ## Component priority
