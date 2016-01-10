@@ -1,5 +1,5 @@
 # Introduction
-
+## Components
 Bridje IoC manages the concept of components, A component is a java class annotated with the @Component annotation, Bridje IoC will instantiate this class for you when it is required. A component class may be declared as public, but if you desire to hide the class from other package it may be declared as package private too. A Bridje IoC component looks like this.
 ```java
 import org.bridje.ioc.Component;
@@ -10,6 +10,7 @@ class MyComponent
 }
 ```
 
+## Components Injection
 Components can depend on other components, when this is the case Bridje IoC will inject the dependencies so you dont have to worry about it. For this propouse we use the @Inject annotation like this.
 ```java
 import org.bridje.ioc.Component;
@@ -23,6 +24,7 @@ class OtherComponent
 }
 ```
 
+## Ioc.context().find
 The components you declare will never be created until it is needed. So from any program to do something with components a least one component must be obtained through the Ioc.context().find() method like this.
 ```java
 import org.bridje.ioc.Ioc;
@@ -36,6 +38,7 @@ public class Main
 }
 ```
 
+## Initialization
 When a component is created sometimes you´ll need to do some work with it upon inisialitation, this can be done with the PostConstruct java standard annotation.
 ```java
 import org.bridje.ioc.Component;
@@ -109,9 +112,9 @@ class OtherComponent
     }
 }
 ```
+The purpose of Bridje IoC to provide this kind of behavior of loose coupling . So you can write components depends on the specifications and not the implementation.
 
-The propouse of Bridje IoC is to provide this kine of loose couple behavior. So you can write components that depends on specifications and not on implementations.
-
+## Generic Services
 Services can be generic types and Bridje IoC will take notice of this, so you can have something like this.
 ```java
 public interface MyService<T>
@@ -171,3 +174,41 @@ class UserRepositoryServicesComponent implements MyService<Repository<User>>
 private MyService<Repository<User>> serv;
 
 ```
+
+## Injecting multiple services implementations
+Multiple components may implement the same service, you can then inject all of then like this.
+```java
+public interface MyService
+
+@Component
+class MyComponent1 implements MyService
+
+@Component
+class MyComponent2 implements MyService
+
+@Inject
+private Service[] serv;
+// or with list
+@Inject
+private List<Service> serv;
+// or with set
+@Inject
+private Set<Service> serv;
+
+```
+## Component priority
+In this case the framework will inject MyComponent1 and MyComponent2 on the serv field. you can then used as you like, iterate, add, remove, etc. The order will not be defined in this example, but if the components nned to be in especific order the must especify it's priorities, like this.
+```java
+@Component
+@Priority(1)
+class MyComponent1 implements MyService
+
+@Component
+@Priority(2)
+class MyComponent2 implements MyService
+
+```
+
+A lower priority number means a higher priority component, in this example MyComponent1 will be injected before the MyComponent2, if priority annotation is not present then the default priority is Integer.MAX_VALUE, wich means that the components with no priority will be the last to be injected.
+If you have several components implementing the same service and you like to inject only one, then only the higher priority component will be injected, if several components have the same priority the injected component is not determined. this means that if you must especify the priority of the component to a lower number than the other components providing the same service if you what this component to be the default one for that service.
+
