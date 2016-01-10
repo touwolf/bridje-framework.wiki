@@ -1,4 +1,4 @@
-# Components and Dependency Injection
+# Introduction
 
 Bridje IoC manages the concept of components, A component is a java class annotated with the @Component annotation, Bridje IoC will instantiate this class for you when it is required. A component class may be declared as public, but if you desire to hide the class from other package it may be declared as package private too. A Bridje IoC component looks like this.
 ```java
@@ -35,6 +35,45 @@ public class Main
     public static void main(String[] args)
     {
         Ioc.context().find(MyComponent.class);
+    }
+}
+```
+When a component is created sometimes you´ll need to do some work with it upon inisialitation, this can be done with the PostConstruct java standard annotation.
+```java
+package ....
+
+import org.bridje.ioc.Component;
+import org.bridje.ioc.Inject;
+
+@Component
+class OtherComponent
+{
+    @Inject
+    private MyComponent myComp;
+
+    @PostConstruct
+    public void init()
+    {
+        myComp.doSomething();
+    }
+}
+```
+You should use the PostConstruct annotation for components initialization becouse withing the constructor the dependencies are not alrready injected.
+```java
+package ....
+
+import org.bridje.ioc.Component;
+import org.bridje.ioc.Inject;
+
+@Component
+class OtherComponent
+{
+    @Inject
+    private MyComponent myComp;
+
+    public OtherComponent()
+    {
+        // myComp will be null here. as the object is being created.
     }
 }
 ```
