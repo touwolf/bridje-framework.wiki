@@ -3,6 +3,8 @@
 
 [![Basic Features Demostration Video](https://i.ytimg.com/vi/DwJtwyyta6s/2.jpg?time=1453779074065)](https://youtu.be/DwJtwyyta6s/)
 
+Bridje IoC can be used with maven from central repository.
+
 ```xml
     <dependencies>
         ....
