@@ -7,7 +7,7 @@
         <dependency>
             <groupId>org.bridje</groupId>
             <artifactId>bridje-ioc</artifactId>
-            <version>0.1.1</version>
+            <version>0.1.2</version>
         </dependency>
         ....
     </dependencies>
