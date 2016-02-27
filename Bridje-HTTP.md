@@ -55,7 +55,7 @@ class Handler1 implements HttpServerHandler
     @Override
     public boolean handle(HttpServerContext context) throws IOException
     {
-        if(nextHandler == null)
+        if(nextHandler != null)
         {
             return nextHandler.handle(context);
         }
