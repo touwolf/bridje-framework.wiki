@@ -16,11 +16,11 @@ Bridje Cfg can be used with maven from central repository.
 
 ## Basic Concepts
 
-**Bridje Cfg** provides a way to define and find configuration other bridje APIs and for your application. With this service you can:
+**Bridje Cfg** provides a way to define and find configuration for other bridje APIs and for your application. With this service you can:
 
- * Define the configuration your application needs in the form of java classes. (see Configuration Classes)
- * Define how this configuration classes will be written or readed from the store. (see Configuration Adapters)
- * Define where this configuration classes will be store. (see Configuration Repositories)
+ * Define the configuration your application needs in the form of Java classes. (see Configuration Classes)
+ * Define how this configuration classes will be written or read from the store. (see Configuration Adapters)
+ * Define where this configuration classes will be stored. (see Configuration Repositories)
 
 ## ConfigService
 If you have a configuration class like this:
@@ -74,14 +74,14 @@ public class MyServer
 ```
 
 ## Configuration Classes
-A configuration class is a class you define in your project that holds the data to the configuration your application needs.
-Configuration classes need to have the @Configuration annotation wich defines the adapter it must use to read and write the configuration from the configuration repository. 
+A configuration class is a class you define in your project that holds the configuration data your application needs.
+Configuration classes need to have the @Configuration annotation which defines the adapter it must use to read and write the configuration from the repository. 
 
 ```java
 import org.bridje.core.cfg.Configuration;
 import org.bridje.core.cfg.XmlConfigAdapter;
 
-// User @Configuration(MyAdapter.class) to defines wich adapter this class must use.
+// User @Configuration(MyAdapter.class) to defines which adapter this class must use.
 @Configuration(XmlConfigAdapter.class)
 // Add any other annotation needed for this configuration class Ex: @XmlRootElement for the XmlConfigAdapter
 @XmlRootElement
@@ -92,7 +92,7 @@ public class MyConfig
 ```
 
 ## Configuration Adapters
-Configuration Adapters are the way you especify how the configuration classes are to be readed and writen from/to the configuration repositories, Bridje Cfg comes with on adapter the XmlConfigAdapter wich will marshall/unmarshall configuration objects using the JAXB API. You can define your own adapters like this.
+Configuration Adapters are the way you specify how the configuration classes are to be read and written from/to the configuration repositories, Bridje Cfg comes with an adapter, the XmlConfigAdapter which will marshall/unmarshall configuration objects using the JAXB API. You can define your own adapters like this.
 
 ```java
 import org.bridje.core.cfg.ConfigurationAdapter
@@ -144,7 +144,7 @@ public class PropertiesAdapter implements ConfigurationAdapter
 }
 ```
 
-To use this adapter you must especify it in the @Configuration annotation like this
+To use this adapter you must specify it in the @Configuration annotation like this
 
 ```java
 @Configuration(PropertiesAdapter.class)
