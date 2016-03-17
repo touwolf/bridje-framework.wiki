@@ -1,6 +1,6 @@
 # Introduction
 
-Bridje HTTP is small lightweigh http server base on netty.
+Bridje HTTP is a small lightweight http server based on netty.
 
 ```xml
     <dependencies>
@@ -38,8 +38,7 @@ class HelloHandler implements HttpServerHandler
 }
 ```
 
-The previus example show how you can create a handler for your application, the handle method will be call by bridje http
-every time an http request hits the server, the handler will be instatiated only one and this object will handle all the request so you must take care of the multi thread enviroment in witch it will run.
+The previous example show how you can create a handler for your application, the handle method will be called by bridje http every time an http request hits the server, the handler will be instantiated only once and this object will handle all the request so you must take care of the multi-thread environment in witch it will run.
 
 ## Handler Chain
 Handler can be chained together using bridje ioc @InjectNext annotation like this.
@@ -61,7 +60,7 @@ class Handler1 implements HttpServerHandler
         }
         else
         {
-            //no next handler found, the request mus by handled by this object or it must return false.
+            // no next handler found, the request must be handled by this object or it must return false.
         }
         return true;            
     }
@@ -88,16 +87,15 @@ class Handler2 implements HttpServerHandler
 ```
 
 In this example Handler1 has a priority of 1 and Handler2 has priority of 2 so what this means is that brije ioc 
-will inject Handler1 in the internal RootHandler component provided by bridje http and Handler2 will be injected into
-Handler1, so all the request passed to this application will take this route.
+will inject Handler1 in the internal RootHandler component provided by bridje http, and Handler2 will be injected into Handler1, so all the requests passed to this application will take this route.
 
 HTTP Request: RootHandler (Priority 0) -> Handler1  (Priority 1) -> Handler2  (Priority 2)
 
-You can add as meny handlers as you wish, but take care of the @Priority annotation, the value you put in it will decide the order in witch the handlers will be chained. To avoid that too handler has the same priority witch can cause that one of then are no injected, we advise you put numbers more separated 10, 20, 30. the priority value must be grather tha 0 and can be up to Integer.MAX_VALUE.
+You can add as many handlers as you wish, but take care of the @Priority annotation, the value you put in it will decide the order in witch the handlers will be chained. To avoid two handlers having the same priority, witch can cause that one of then is no injected, we advise you put numbers more separated 10, 20, 30. The priority value must be greater than 0 and can be up to Integer.MAX_VALUE.
 
 ## HttpServerContext 
 
-All handlers receive a HttpServerContext object, This object holds all the data for the current request, the HttpServerContext  object is created for each request. The framework will provide to objects that you can use to control the request does are HttpServerRequest and HttpServerResponse. You can obtain this objects from the context like this.
+All handlers receive a HttpServerContext object, This object holds all the data for the current request, the HttpServerContext  object is created for each request. The framework will provide two objects that you can use to control the request, those are HttpServerRequest and HttpServerResponse. You can obtain this objects from the context like this.
 
 ```java
     public boolean handle(HttpServerContext context) throws IOException
@@ -107,8 +105,8 @@ All handlers receive a HttpServerContext object, This object holds all the data 
     }
 ```
 
- * HttpServerRequest holds the request headers an body and provides useful methods to access all the http request data.
- * HttpServerResponse holds the data for the http response you can use this object to set the response headeres an render the body of the response.
+ * HttpServerRequest holds the request headers and body and provides useful methods to access all the http request data.
+ * HttpServerResponse holds the data for the http response, you can use this object to set the response headers and render the body of the response.
 
 You can put information in the HttpServerContext by using the set method like this.
 
@@ -120,7 +118,7 @@ You can put information in the HttpServerContext by using the set method like th
     }
 ```
 
-The the same handler or any other handler in the chain can use the get method to retrive the MyData instance.
+The the same handler or any other handler in the chain can use the get method to retrieve the MyData instance.
 
 ```java
     public boolean handle(HttpServerContext context) throws IOException
