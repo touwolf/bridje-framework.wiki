@@ -1,7 +1,7 @@
 # Introduction
 [Basic Features Demostration Video](https://youtu.be/DwJtwyyta6s/)
 
-[![Basic Features Demostration Video](https://i.ytimg.com/vi/DwJtwyyta6s/2.jpg?time=1453779074065)](https://youtu.be/DwJtwyyta6s/)
+[![Basic Features Demostration Video](https://i.ytimg.com/vi/DwJtwyyta6s/2.jpg?time=1453779074065)](https://youtu.be/npyzygGopas)
 
 Bridje IoC can be used with maven from central repository.
 
