@@ -4,3 +4,4 @@ Welcome to the Bridje Framework wiki!
 *  [[Bridje IoC|Bridje-IoC]] Inversion of Control and Dependency Injection API.
 *  [[Bridje Cfg|Bridje-Cfg]] Configuration Service for Bridje APIs and User Applications.
 *  [[Bridje HTTP|Bridje-HTTP]] HTTP Server based on Netty.
+*  [[Bridje JDBC|Bridje-JDBC]] JDBC pooled data sources and configuration.
