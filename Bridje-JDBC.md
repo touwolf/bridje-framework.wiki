@@ -16,7 +16,7 @@ Bridje JDBC can be used with maven from central repository.
 
 # Introduction
 
-Bridje JDBC is a pooled jdbc connections data source implementation, with offers a way to configure and discover this data sources with convinient methods an filosofy. This API use Bridje Cfg and Bridje Ioc to configure and discover the data sources. The main services this API provides is the JdbcService wich can create and retreave pooled data sources from the given configuration.
+Bridje JDBC is a pooled JDBC connections data source implementation, which offers a way to configure and discover this data sources with convenient methods an philosophy. This API uses Bridje Cfg and Bridje Ioc to configure and discover the data sources. The main service this API provides is the JdbcService which can create and retrieave pooled data sources from the given configuration.
 
 # JdbcService
 
@@ -29,7 +29,7 @@ JdbcService jdbcServ = Ioc.context().find(JdbcService.class);
 .....
 ```
 
-or by injecting it into any component you whant.
+or by injecting it into any component you want.
 
 ```java
 import org.bridje.jdbc.JdbcService;
@@ -43,16 +43,16 @@ class MyCompo
 }
 ```
 
-# Creating DataSources programatically
+# Creating Data Sources programmatically
 
-One way to get a datasourct is by hardcoding the jdbc connection configuration into the code and use the createDataSource method like this.
+One way to get a data source is by hard-coding the JDBC connection configuration into the code and use the createDataSource method like this.
 
 ```java
     //Get the JdbcService instance
     JdbcService jdbc = Ioc.context().find(JdbcService.class);
     //Create a new DataSource configuration object.
     DataSourceConfig config = new DataSourceConfig();
-    //Set the JDBC driver for the conection.
+    //Set the JDBC driver for the connection.
     config.setDriver("org.h2.Driver");
     //Set the JDBC url connection string.
     config.setUrl("jdbc:h2:./target/h2testdb");
@@ -63,13 +63,13 @@ One way to get a datasourct is by hardcoding the jdbc connection configuration i
     //Create the DataSource
     DataSource ds = jdbc.createDataSource(config);
     ....
-    //Use the DataSrouce
+    //Use the DataSource
     ....
 ```
 
-# Configuring and retriving DataSrouces
+# Configuring and retrieving Data Srouces
 
-Another way to get a DataSource is to delegate the configuration to the user and write the code to retrive the instance at runtime. The JdbcServic use the Bridje Cfg API to discover the configuration for the given DataSource. The configuration looks like this.
+Another way to get a DataSource is to delegate the configuration to the user and write the code to retrieve the instance at run-time. The JdbcService use the Bridje Cfg API to discover the configuration for the given DataSource. The configuration looks like this.
 
 ```xml
 <jdbc:jdbc
@@ -85,9 +85,9 @@ Another way to get a DataSource is to delegate the configuration to the user and
 </jdbc:jdbc>
 ```
 
-This configuration must be put into a file named jdbc.xml into a folder that the ConfigService has access to through a ConfigRepository. Check the Bridje Cfg API to know how to do this.
+This configuration must be put into a file named jdbc.xml into a folder the ConfigService can access to through a ConfigRepository. Check the Bridje Cfg API for further insight on how to do this.
 
-At runtime you can retrive the configured DataSource object by using the getDataSource method from JdbcService.
+At run-time you can retrieve the configured DataSource object by using the getDataSource method from JdbcService.
 
 
 ```java
@@ -101,9 +101,9 @@ At runtime you can retrive the configured DataSource object by using the getData
 ```
 
 # Closing DataSrouces
-Normally you won have to relese the DataSources, seens provably you´ll whant to keep they alive as long as your application is running but in case you need to do it manually you can use the closeDataSource and closeAllDataSource methods from the JdbcInterface.
+Normally you won't have to release the DataSources, since provably you´ll want to keep they alive as long as your application is running but in case you need to do it manually you can use the closeDataSource and closeAllDataSource methods from the JdbcInterface.
 
-The closeDataSource Method will close the given DataSource, it must be a DataSource created with the createDataSource method otherwise it will fail, throwing invalid argument exception. The DataSource must not be alrready close.
+The closeDataSource Method will close the given DataSource, it must be a DataSource created with the createDataSource method otherwise it will fail, throwing invalid argument exception. The DataSource must not be already close.
 ```java
     JdbcService jdbc = Ioc.context().find(JdbcService.class);
     DataSource ds = jdbc.createDataSource(config);
@@ -111,7 +111,7 @@ The closeDataSource Method will close the given DataSource, it must be a DataSou
     jdbc.closeDataSource(ds);
 ```
 
-The closeAllDataSource is mean to be use as a final release of all the DataSources that the JdbcService is managing internally. Use this method only if you have no plan of using the DataSources no fuether.
+The closeAllDataSource is mean to be use as a final release of all the DataSources that the JdbcService is managing internally. Use this method only if you have no further intentions of using the DataSources.
 ```java
     JdbcService jdbc = Ioc.context().find(JdbcService.class);
     DataSource ds1 = jdbc.getDataSource("DS1");
