@@ -100,7 +100,7 @@ At run-time you can retrieve the configured DataSource object by using the getDa
     ....
 ```
 
-# Closing DataSrouces
+# Closing DataSources
 Normally you won't have to release the DataSources, since provably you'll want to keep them alive as long as your application is running, but in case you need to do it manually, you can use the closeDataSource and closeAllDataSource methods from the JdbcInterface.
 
 The closeDataSource Method will close the given DataSource, it must be a DataSource created with the createDataSource method or otherwise it will fail, throwing an invalid argument exception. The DataSource must not be already closed.
