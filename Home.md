@@ -6,4 +6,4 @@ Welcome to the Bridje Framework wiki!
 *  [[Bridje HTTP|Bridje-HTTP]] HTTP Server based on Netty.
 *  [[Bridje JDBC|Bridje-JDBC]] JDBC pooled data sources and configuration.
 *  [[Bridje ORM|Bridje-ORM]] Hibernate, JPA like Object Relational Mapping Framework.
-*  [[Bridje JDBC|Bridje-JavaFX]] JavaFX Docking Platform.
+*  [[Bridje JavaFX|Bridje-JavaFX]] JavaFX Docking Platform.
