@@ -8,7 +8,7 @@ Bridje JDBC can be used with maven from central repository.
         <dependency>
             <groupId>org.bridje</groupId>
             <artifactId>bridje-jdbc</artifactId>
-            <version>0.1.5-1</version>
+            <version>0.1.7</version>
         </dependency>
         ....
     </dependencies>
