@@ -1,4 +1,5 @@
-<img src="http://bridje.github.io/bridje-framework/bridje-logo.svg" width="128" height="128">
+<img src="http://bridje.github.io/bridje-framework/bridje-logo.svg" width="256" height="256">
+
 Welcome to the Bridje Framework wiki!
 
 ## List of Bridje Framework APIs
