@@ -1,4 +1,4 @@
-<img src="http://bridje.github.io/bridje-framework/bridje-logo.svg"> Welcome to the Bridje Framework wiki!
+<img src="http://bridje.github.io/bridje-framework/bridje-logo.svg" width="32" height="32"> Welcome to the Bridje Framework wiki!
 
 ## List of Bridje Framework APIs
 *  [[Bridje IoC|Bridje-IoC]] Inversion of Control and Dependency Injection API.
