@@ -1,6 +1,5 @@
 Welcome to the Bridje Framework wiki!
 
-![Bridje APIs]http://bridje.github.io/bridje-framework/bridje-apis.svg)
 <img src="http://bridje.github.io/bridje-framework/bridje-apis.svg">
 
 ## List of Bridje Framework APIs
