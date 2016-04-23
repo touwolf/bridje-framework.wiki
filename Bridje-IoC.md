@@ -11,7 +11,7 @@ Bridje IoC can be used with maven from central repository.
         <dependency>
             <groupId>org.bridje</groupId>
             <artifactId>bridje-ioc</artifactId>
-            <version>0.1.7</version>
+            <version>0.2.0</version>
         </dependency>
         ....
     </dependencies>
