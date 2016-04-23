@@ -318,3 +318,88 @@ Then you can obtain the component from the context in which it lives.
 ....
 SomeComponent someComp = childContext.find(SomeComponent.class);
 ```
+
+## @InjectNext annotation
+The inject next annotation was created to allow the chain of responsability pattern into the components.
+
+To use the InjectNext annotation you must create some common interface to all the components in the chain, like this.
+
+```java
+public interface MyChainHandler<T>
+{
+    T execute(T prev);
+}
+```
+
+Then you can create as many components as you whant for the chain.
+```java
+@Component
+@Priority(1)
+public class ChainHandlerFirst implements MyChainHandler<String>
+{
+    @InjectNext
+    private MyChainHandler<String> next;
+    
+    @Override
+    public String execute(String prev)
+    {
+        if(someCOndition)
+        {
+             return next.execute(c);
+        }
+        return "somedata";
+    }
+    
+}
+.....
+@Component
+@Priority(2)
+public class ChainHandlerSecond implements MyChainHandler<String>
+{
+    @InjectNext
+    private MyChainHandler<String> next;
+    
+    @Override
+    public String execute(String prev)
+    {
+        .....
+    }
+    
+}
+
+@Component
+@Priority(3)
+public class ChainHandlerThird implements MyChainHandler<String>
+{
+    @InjectNext
+    private MyChainHandler<String> next;
+
+    @Override
+    public String execute(String prev)
+    {
+        .....
+    }
+}
+```
+
+Notice that all the components in the chain inject the **MyChainHandler<String> next;** component, with the @InjectNext annotation, the framework will inject the next available component in the chain, this is a component that provides the same service and that has a lesser priority (a higher number) thant the current component. By using this pattern you can inject components one inside the others creating a chain.
+
+```
+ChainHandlerFirst -> ChainHandlerSecond -> ChainHandlerThird
+```
+
+Then you can use this chain by injectig the highest priority component in the chain into any component you whant.
+
+```java
+@Component
+public class SomeComponent
+{
+    @Inject
+    private MyChainHandler<String> first;
+    
+    public String execute()
+    {
+        return first.execute(null);
+    }
+}
+```
