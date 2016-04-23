@@ -8,7 +8,7 @@ Bridje JDBC can be used with maven from central repository.
         <dependency>
             <groupId>org.bridje</groupId>
             <artifactId>bridje-jdbc</artifactId>
-            <version>0.1.7</version>
+            <version>0.2.0</version>
         </dependency>
         ....
     </dependencies>
@@ -76,11 +76,13 @@ Another way to get a DataSource is to delegate the configuration to the user and
     xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
     xmlns:jdbc='http://www.bridje.org/schemas/jdbc'>
     <jdbc:datasources>
-        <jdbc:name>H2TestDataSource</jdbc:name>
-        <jdbc:driver>org.h2.Driver</jdbc:driver>
-        <jdbc:url>jdbc:h2:./target/dbtest</jdbc:url>
-        <jdbc:username>sa</jdbc:username>
-        <jdbc:password></jdbc:password>
+        <jdbc:datasource>
+            <jdbc:name>H2TestDataSource</jdbc:name>
+            <jdbc:driver>org.h2.Driver</jdbc:driver>
+            <jdbc:url>jdbc:h2:./target/dbtest</jdbc:url>
+            <jdbc:username>sa</jdbc:username>
+            <jdbc:password></jdbc:password>
+        <jdbc:datasource>
     </jdbc:datasources>
 </jdbc:jdbc>
 ```
