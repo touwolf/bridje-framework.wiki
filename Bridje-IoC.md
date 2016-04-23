@@ -250,9 +250,9 @@ If you have several components implementing the same service and you like to inj
 
 # Contexts
 
-Al the work of the frameworks happens in a context, a context is the container in wich components are created an mapped to each other. the default context is named **APPLICATIO**N context and it can be obtained with the **Ioc.context()** method.
+All the work of the frameworks happends in a context, a context is the container in wich components are created and mapped to each other. the default context is the **APPLICATION** context it´s represented by the org.bridje.ioc.Application class and it can be obtained with the **Ioc.context()** method.
 ```java
-IocContext appContext = Ioc.context();
+IocContext<Application> appContext = Ioc.context();
 ```
 
 The context may be injected also on any component like this.
@@ -261,29 +261,60 @@ The context may be injected also on any component like this.
 class MyComponent
 {
     @Inject
-    private IocContext appContext;
+    private IocContext<Application> appContext;
 }
 
 ```
 
-## Scopes and Child Contexts
-All context have a scope, the scope determines which components the context may handle, the default context is the **APPLICATION** scope context, only one **APPLICATION** context may exists as there is no way to create another. But you may create as many scopes as you want, and as many context as you want for this scopes. 
+## Scopes 
+And scope is a class that determines which components are handled in a context. scopes need to implement the org.bridje.ioc.Scope interface like this.
+
+```java
+public class MyScopeObject implements Scope
+{
+    @Override
+    public void preCreateComponent(Class<Object> clazz)
+    {
+         //Called by the context before a component instantiation.
+    }
+
+    @Override
+    public void preInitComponent(Class<Object> clazz, Object instance)
+    {
+         //Called by the context after the dependencies has beign injected.
+    }
+
+    @Override
+    public void postInitComponent(Class<Object> clazz, Object instance)
+    {
+         //Called by the context after the PostConstruct methods has beign called.
+    }
+}
+```
+
+## Child Contexts
+All context have a scope, the default context is the Application scoped context, only one Application context may exists as there is no way to create another. But you may create as many scopes as you whant, and as many context as you whant for thees scopes. 
 
 The @Component annotation can specify on witch scope this component must be created.
 ```java
-@Component(scope = "SOMESCOPE")
+@Component(scope = MyScopeObject.class)
 class SomeComponent
 ```
 
-This component will not be available from the **APPLICATION** scope context, which means that a child context must be created with the **SOMESCOPE** scope, as this.
+This component will not be available from the IocContext<Application> context, which means that a child context must be created with the MyScopeObject scope, as this.
 
 ```java
-IocContext childContext = Ioc.context().createChildContext("SOMESCOPE");
+IocContext<MyScopeObject> childContext = Ioc.context().createChildContext(new MyScopeObject());
 // or
 @Inject
-private IocContext appContext;
+private IocContext<Application> appContext;
 ....
-IocContext childContext = appContext.createChildContext("SOMESCOPE");
+IocContext<MyScopeObject> childContext = appContext.createChildContext(new MyScopeObject());
+```
+
+Then you can obtain the component from the context in which it lives.
+
+```java
 ....
 SomeComponent someComp = childContext.find(SomeComponent.class);
 ```
