@@ -14,4 +14,4 @@ Bridje Web can be used with maven from central repository.
     </dependencies>
 ```
 
-Bridje Web provides a two commons approach for creating web applications, a Model-View-Controler and a View-Components framework. You may use both of thees to easily create web applications. The framework is still in a very erly state, this page will be updated with the new features of the framework as it evolves.
+Bridje Web provides a two commons approach for creating web applications, a Model-View-Controler and a View-Components framework. You may use both of thees to easily create web applications. The framework is still in a very early state, this page will be updated with the new features of the framework as it evolves.
