@@ -21,8 +21,8 @@ Bridje IoC can be used with maven from central repository.
 
 This page will explain the concepts of **Bridje IoC** if you whant a quick start you can checkout the tutorials.
 
-- Tutorial 1
-- Tutorial 2
+*  [[Tutorial 1|Bridje-IoC-Tut1]] Creating a simple CLI application with bridje ioc.
+*  [[Tutorial 2|Bridje-IoC-Tut2]] Creating a simple JavaFX application with bridje ioc.
 
 ## Components
 **Bridje IoC** manages the concept of components, a component is a java annotated class (with the **@Component** annotation), **Bridje IoC** will instantiate this class for you when it is required. A component class may be declared as public, but if you desire to hide the class from other package it may be declared as package private too. A **Bridje IoC** component looks like this.
