@@ -8,8 +8,26 @@ Bridje VFS can be used with maven from central repository.
         <dependency>
             <groupId>org.bridje</groupId>
             <artifactId>bridje-vfs</artifactId>
-            <version>0.2.0</version>
+            <version>0.2.1</version>
         </dependency>
         ....
     </dependencies>
 ```
+
+**Bridje VFS** provides a unified file tree for the framework and your application. Instead of working with physical files directly you can mount folders and class path resources into any path you whant inside the VFS tree and then others components can pull the information from there.
+
+## Mounting Folders and classpath resources.
+
+TODO
+
+## Finding files and folders.
+
+TODO
+
+## Navigating the VFS tree.
+
+TODO
+
+## Reading files into classes.
+
+TODO
