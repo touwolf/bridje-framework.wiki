@@ -1,6 +1,6 @@
 # Introduction
 
-Bridje ORM is a Hibernate, JPA like Object Relational Mapping framework for Bridje, it can be used with maven from central repository.
+Bridje Web can be used with maven from central repository.
 
 ```xml
     <dependencies>
