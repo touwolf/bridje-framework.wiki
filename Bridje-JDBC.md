@@ -14,8 +14,6 @@ Bridje JDBC can be used with maven from central repository.
     </dependencies>
 ```
 
-# Introduction
-
 Bridje JDBC is a pooled JDBC connections data source implementation, which offers a way to configure and discover such data sources with convenient methods and a fresh philosophy. This API uses [Bridge Cfg](https://github.com/bridje/bridje-framework/wiki/Bridje-Cfg) and [Bridge IoC](https://github.com/bridje/bridje-framework/wiki/Bridje-IoC) to configure and discover the data sources. The main service this API provides is the JdbcService which can create and retrieve pooled data sources from a given configuration.
 
 # JdbcService
