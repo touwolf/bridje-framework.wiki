@@ -8,11 +8,12 @@ Bridje ORM is a Hibernate, JPA like Object Relational Mapping framework for Brid
         <dependency>
             <groupId>org.bridje</groupId>
             <artifactId>bridje-orm</artifactId>
-            <version>0.1.7</version>
+            <version>0.2.1</version>
         </dependency>
         ....
     </dependencies>
 ```
+## Entitys
 
 Bridje ORM use entitys as the mapping concepto of database tables in your code. Entitys has fields that can be mapped to
 table columns, and relations for mapping foreign keys. An entity looks like this.
