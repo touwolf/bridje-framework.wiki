@@ -10,6 +10,10 @@ Welcome to the Bridje Framework wiki!
 *  [[Bridje ORM|Bridje-ORM]] Hibernate, JPA like Object Relational Mapping Framework.
 *  [[Bridje Web|Bridje-Web]] A Model-View-Controller and Components Framework for Web Applications.
 
+## XML Schemas
+
+* JDBC Config [http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.2.1/bridje-jdbc-0.2.1-config.xsd](http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.2.1/bridje-jdbc-0.2.1-config.xsd)
+
 ## Framework Structure
 
 <img src="http://bridje.github.io/bridje-framework/bridje-apis.svg">
