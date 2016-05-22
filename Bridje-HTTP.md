@@ -8,7 +8,7 @@ Bridje HTTP is a small lightweight http server based on netty.
         <dependency>
             <groupId>org.bridje</groupId>
             <artifactId>bridje-http</artifactId>
-            <version>0.2.1</version>
+            <version>0.2.2</version>
         </dependency>
         ....
     </dependencies>
@@ -128,3 +128,20 @@ The the same handler or any other handler in the chain can use the get method to
 ```
 
 The get method will return null if no instance of the class was put in the context previously.
+
+## Configuration
+
+To configure bridje http you can create an **http.xml** file in the **etc** virtual folder the file.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<http:http
+    xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
+    xmlns:http='http://www.bridje.org/schemas/http-server'
+    xsi:schemaLocation='http://www.bridje.org/schemas/http-server http://repo1.maven.org/maven2/org/bridje/bridje-http/0.2.2/bridje-http-0.2.2-config.xsd'>
+    <http:name>My Server</http:name>
+    <http:port>8080</http:port>
+    <!-- Listen on all ips -->
+    <http:listen></http:listen>
+</http:http>
+```
