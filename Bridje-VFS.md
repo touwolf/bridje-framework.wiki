@@ -21,7 +21,13 @@ This pages explains the basic concepts of **Bridje VFS** if you whant a quicksta
 
 ## Mounting Folders and classpath resources.
 
-TODO
+Mounting folders into the VFS tree is easy you here is an example.
+
+```java
+Ioc.context().find(VfsService.class).mountFile("/path/to/virtual/folder", new File("some/physical/folder"));
+```
+
+After this you can access the content of **some/physical/folder** like if it is in the **/path/to/virtual/folder** path.
 
 ## Finding files and folders.
 
