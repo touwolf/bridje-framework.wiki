@@ -145,3 +145,9 @@ To configure bridje http you can create an **http.xml** file in the **etc** virt
     <http:listen></http:listen>
 </http:http>
 ```
+
+The framework specs that the http.xml file is in the etc virtual folder you can mount any folder to the etc virtual forlder at runtime like this.
+
+```java
+Ioc.context().find(VfsService.class).mountFile("/etc", new File("path/to/my/config/folder"));
+```
