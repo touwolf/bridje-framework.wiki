@@ -14,7 +14,7 @@ Bridje JDBC can be used with maven from central repository.
     </dependencies>
 ```
 
-Bridje JDBC is a pooled JDBC connections data source implementation, which offers a way to configure and discover such data sources with convenient methods and a fresh philosophy. This API uses [Bridge Cfg](https://github.com/bridje/bridje-framework/wiki/Bridje-Cfg) and [Bridge IoC](https://github.com/bridje/bridje-framework/wiki/Bridje-IoC) to configure and discover the data sources. The main service this API provides is the JdbcService which can create and retrieve pooled data sources from a given configuration.
+Bridje JDBC is a pooled JDBC connections data source implementation, which offers a way to configure and discover such data sources with convenient methods and a fresh philosophy. This API uses [Bridge VFS](https://github.com/bridje/bridje-framework/wiki/Bridje-VFS) and [Bridge IoC](https://github.com/bridje/bridje-framework/wiki/Bridje-IoC) to configure and discover the data sources. The main service this API provides is the JdbcService which can create and retrieve pooled data sources from a given configuration.
 
 # JdbcService
 
@@ -67,7 +67,7 @@ One way to get a data source is by hard-coding the JDBC connection configuration
 
 # Configuring and retrieving Data Sources
 
-Another way to get a DataSource is to delegate the configuration to the user and write the code to retrieve the instance at run-time. The JdbcService use the Bridje Cfg API to discover the configuration for the given DataSource. The configuration looks like this.
+Another way to get a DataSource is to delegate the configuration to the user and write the code to retrieve the instance at run-time. The JdbcService use the Bridje VFS API to discover the configuration for the given DataSource. The configuration looks like this.
 
 ```xml
 <jdbc:jdbc
@@ -86,7 +86,11 @@ Another way to get a DataSource is to delegate the configuration to the user and
 </jdbc:jdbc>
 ```
 
-This configuration must be put into a file named _jdbc.xml_ into a folder the ConfigService can access through a ConfigRepository. Check the Bridje Cfg API for further insight on how to do this.
+This configuration must be put into a file named _jdbc.xml_ into a the **etc** virtual forlder, you can do this at runtime like this.
+
+```java
+Ioc.context().find(VfsService.class).mountFile("/etc", new File("path/to/my/config/folder"));
+```
 
 At run-time you can retrieve the configured DataSource object by using the getDataSource method from JdbcService.
 
