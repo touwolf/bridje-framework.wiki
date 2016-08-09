@@ -8,7 +8,7 @@ Bridje ORM is a Hibernate, JPA like Object Relational Mapping framework for Brid
         <dependency>
             <groupId>org.bridje</groupId>
             <artifactId>bridje-orm</artifactId>
-            <version>0.2.2</version>
+            <version>0.2.3</version>
         </dependency>
         ....
     </dependencies>
