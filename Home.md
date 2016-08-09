@@ -15,8 +15,8 @@ Welcome to the Bridje Framework wiki!
 
 ## XML Schemas
 
-* JDBC Config [http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.2.2/bridje-jdbc-0.2.2-config.xsd](http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.2.2/bridje-jdbc-0.2.2-config.xsd)
-* HTTP Config [http://repo1.maven.org/maven2/org/bridje/bridje-http/0.2.2/bridje-http-0.2.2-config.xsd](http://repo1.maven.org/maven2/org/bridje/bridje-http/0.2.2/bridje-http-0.2.2-config.xsd)
+* JDBC Config [http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.2.3/bridje-jdbc-0.2.3-config.xsd](http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.2.3/bridje-jdbc-0.2.3-config.xsd)
+* HTTP Config [http://repo1.maven.org/maven2/org/bridje/bridje-http/0.2.2/bridje-http-0.2.3-config.xsd](http://repo1.maven.org/maven2/org/bridje/bridje-http/0.2.3/bridje-http-0.2.3-config.xsd)
 
 ## Framework Structure
 
