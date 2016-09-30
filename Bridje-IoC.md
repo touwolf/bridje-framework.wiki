@@ -1,6 +1,20 @@
 # Introduction
 
-Bridje IoC can be used with maven from central repository.
+**Inversion of control**(IoC) is a method of programming in which the execution flow of a program is inverted in relation to the programming traditional methods , in the ones that the interaction expresses itself of imperative form doing calls to procedures or functions. Traditionally the programmer specifies the sequence of decisions and procedures that can take place during the life cycle of an intervening program called to functions. They specify answers desired to events or concrete requests of data , quitting in his place , in the **IoC** that some types of entity or external architecture take to end the control stock that be required in the necessary order and for the set of events that they have that to happen.
+
+**Dependency injection**(DI) is a pattern used to create instances of objects that other objects rely on without knowing at compile time which class will be used to provide that functionality. **IoC** relies on **DI** because a mechanism is needed in order to activate the components providing the specific functionality.
+The two concepts work together in this way to allow for much more flexible, reusable, and encapsulated code to be written. As such, they are important concepts in designing object-oriented solutions.
+
+In object-oriented programming, there are several basic techniques to implement **IoC**. These are:
+
+    1. Using a factory pattern
+    2. Using a service locator pattern
+    3. Using a dependency injection of any given below type:
+        -a constructor injection
+        -a setter injection
+        -an interface injection
+		
+**Bridje IoC** is the Inversion of Control and Dependency Injection API of **Bridje Framework**. The same can be used with maven from central repository:
 
 ```xml
     <dependencies>
@@ -24,7 +38,7 @@ A [Basic Features Demostration Video](https://youtu.be/npyzygGopas) is also avai
 [![Basic Features Demostration Video](https://i.ytimg.com/vi/npyzygGopas/1.jpg?time=1459129545570)](https://youtu.be/npyzygGopas)
 
 ## Components
-**Bridje IoC** manages the concept of components, a component is a java annotated class (with the **@Component** annotation), **Bridje IoC** will instantiate this class for you when it is required. A component class may be declared as public, but if you desire to hide the class from other package it may be declared as package private too. A **Bridje IoC** component looks like this.
+**Bridje IoC** manages the concept of components, a component is a java annotated class (with the **@Component** annotation), **Bridje IoC** will instantiate this class for you when it is required. A component class may be declared as public, but if you desire to hide the class from other package it may be declared as package private too. A **Bridje IoC** component looks like this:
 ```java
 import org.bridje.ioc.Component;
 
@@ -35,7 +49,7 @@ class MyComponent
 ```
 
 ## Components Injection
-Components can depend on other components, when this is the case **Bridje IoC** will inject the dependencies so you don't have to worry about it. For this purpouse we use the **@Inject** annotation like this:
+The Components can depend on other components, when this is the case **Bridje IoC** will inject the dependencies so you don't have to worry about it. For this purpouse we use the **@Inject** annotation like this:
 ```java
 import org.bridje.ioc.Component;
 import org.bridje.ioc.Inject;
@@ -49,7 +63,7 @@ class OtherComponent
 ```
 
 ## Ioc.context().find
-The components you declare will never be created until it is needed. So from any program to do something with components at least one component must be obtained through the **Ioc.context().find()** method like this.
+The components you declare will never be created until it is needed. So from any program to do something with components at least one component must be obtained through the **Ioc.context().find()** method like this:
 ```java
 import org.bridje.ioc.Ioc;
 
@@ -83,7 +97,7 @@ class OtherComponent
 }
 ```
 
-You should use the **PostConstruct** annotation for components initialization because withing the constructor the dependencies are not already injected.
+You should use the **PostConstruct** annotation for components initialization because without the constructor the dependencies are not already injected.
 ```java
 import org.bridje.ioc.Component;
 import org.bridje.ioc.Inject;
@@ -100,7 +114,7 @@ class OtherComponent
     }
 }
 ```
-All components must have a default constructor otherwise the component cannot be created. The framework will treat any component without a default constructor as if it does not exists.
+All components must have a default constructor otherwise the component cannot be created. The framework will try any component without a default constructor as if it does not exists.
 
 ```java
 import org.bridje.ioc.Component;
@@ -157,7 +171,7 @@ class OtherComponent
 The purpose of **Bridje IoC** is to provide this kind of behavior of loose coupling. So you can write components depending on the specifications and not the implementation.
 
 ## Generic Services
-Services can be generic types and **Bridje IoC** will take notice of this, so you can have something like this.
+The services can be generic types and **Bridje IoC** will take notice of this, so you can have something like this:
 ```java
 public interface MyService<T>
 {
@@ -218,7 +232,7 @@ private MyService<Repository<User>> serv;
 ```
 
 ## Injecting multiple services implementations
-Multiple components may implement the same service, you can then inject all of then like this.
+Multiple components may implement the same service, you can then inject all of then like this:
 ```java
 public interface MyService
 
@@ -239,7 +253,7 @@ private Set<MyService> serv;
 
 ```
 ## Component priority
-In this case the framework will inject MyComponent1 and MyComponent2 on the serv field; you can then use it as you like: iterate, add, remove, etc. The order will not be defined in this example, but if the components needs to be in a specific order that must be specified in it's priorities, like this.
+In this case the framework will inject MyComponent1 and MyComponent2 on the serv field; you can then use it as you like: iterate, add, remove, etc. The order will not be defined in this example, but if the components needs to be in a specific order that must be specified in it's priorities, like this:
 ```java
 @Component
 @Priority(1)
@@ -254,14 +268,14 @@ class MyComponent2 implements MyService
 A lower priority number means a higher priority component, in this example MyComponent1 will be injected before the MyComponent2, if priority annotation is not present then the default priority is **Integer.MAX_VALUE**, which means that components with no priority will be the last to be injected.
 If you have several components implementing the same service and you like to inject only one, then only the higher priority component will be injected, if several components have the same priority the injected component is not determined, this means that if you must specify the priority of the component to a lower number than the other components providing the same service so this component will be the default one for that service.
 
-# Contexts
+## Contexts
 
 All the work of the frameworks happends in a context, a context is the container in wich components are created and mapped to each other. the default context is the **APPLICATION** context it´s represented by the org.bridje.ioc.Application class and it can be obtained with the **Ioc.context()** method.
 ```java
 IocContext<Application> appContext = Ioc.context();
 ```
 
-The context may be injected also on any component like this.
+The context may be injected also on any component like this:
 ```java
 @Component
 class MyComponent
@@ -273,7 +287,7 @@ class MyComponent
 ```
 
 ## Scopes 
-And scope is a class that determines which components are handled in a context. scopes need to implement the org.bridje.ioc.Scope interface like this.
+And scope is a class that determines which components are handled in a context. The scopes need to implement the org.bridje.ioc.Scope interface like this:
 
 ```java
 public class MyScopeObject implements Scope
@@ -287,21 +301,21 @@ public class MyScopeObject implements Scope
     @Override
     public void preInitComponent(Class<Object> clazz, Object instance)
     {
-         //Called by the context after the dependencies has beign injected.
+         //Called by the context after the dependencies has being injected.
     }
 
     @Override
     public void postInitComponent(Class<Object> clazz, Object instance)
     {
-         //Called by the context after the PostConstruct methods has beign called.
+         //Called by the context after the PostConstruct methods has being called.
     }
 }
 ```
 
 ## Child Contexts
-All context have a scope, the default context is the Application scoped context, only one Application context may exists as there is no way to create another. But you may create as many scopes as you whant, and as many context as you whant for thees scopes. 
+All context have a scope, the default context is the Application scoped context, only one Application context may exists as there is no way to create another. But you may create as many scopes as you want, and as many context as you want for tree scopes. 
 
-The @Component annotation can specify on witch scope this component must be created.
+The @Component annotation can specify on with scope this component must be created.
 ```java
 @Component(scope = MyScopeObject.class)
 class SomeComponent
@@ -326,18 +340,45 @@ SomeComponent someComp = childContext.find(SomeComponent.class);
 ```
 
 ## @InjectNext annotation
-The inject next annotation was created to allow the chain of responsability pattern into the components.
+The InjectNext annotation was created to allow the chain of responsability pattern into the components.
 
-To use the InjectNext annotation you must create some common interface to all the components in the chain, like this.
+**When to use the Chain of Responsability Pattern:**
+
+   - More than one objects may handle a request, and the handler isn’t known a priori. The handler should be ascertained automatically.
+   -You want to issue a request to one of several objects without specifying the receiver explicitly.
+   - The set of objects that can handle a request should be specified dynamically.
+
+In this pattern exist three important elements:
+
+1. **Handler**:
+  -Defines an interface for handling requests.
+  - (Optionally) Implements the successor link.
+  
+2. **ConcreteHandler**:
+  -Handles requests it is responsible for.
+  -Can access its successor.
+  -If the ConcreteHandler can handle the request, it does so; otherwise it forwards the request to its successor.
+
+3. **Client**:
+  - Initiates the request to a ConcreteHandler object on the chain.  
+
+When a client issues a request, the request propagates along the chain until a ConcreteHandler object takes responsibility for
+handling it.
+
+
+Then to use the InjectNext annotation you must create some common interface to all the components in the chain, like this.
 
 ```java
-public interface MyChainHandler<T>
+public interface MyChainHandler<T>    //This interface is the **Handler**.
 {
     T execute(T prev);
 }
 ```
 
-Then you can create as many components as you whant for the chain.
+
+
+Then you can create as many components as you whant for the chain. 
+Every implementation of components represent the **ConcreteHandler** element.
 ```java
 @Component
 @Priority(1)
@@ -388,7 +429,7 @@ public class ChainHandlerThird implements MyChainHandler<String>
 }
 ```
 
-Notice that all the components in the chain inject the **MyChainHandler<String> next;** component, with the @InjectNext annotation, the framework will inject the next available component in the chain, this is a component that provides the same service and that has a lesser priority (a higher number) thant the current component. By using this pattern you can inject components one inside the others creating a chain.
+Notice that all the components in the chain inject the **MyChainHandler<String> next;** component, with the @InjectNext annotation, the framework will inject the next available component in the chain, this is a component that provides the same service and that has a lesser priority (a higher number) than the current component. By using this pattern you can inject components one inside the others creating a chain.
 
 ```
 ChainHandlerFirst -> ChainHandlerSecond -> ChainHandlerThird
