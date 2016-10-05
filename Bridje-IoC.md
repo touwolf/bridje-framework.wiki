@@ -450,3 +450,189 @@ public class SomeComponent
     }
 }
 ```
+
+## ThreadLocal storage (thls).
+
+In Java there is a class called **ThreadLocal** which provides another way of thread-safety apart from synchronization. Usually when we have multiple threads sharing an object we need to synchronize the critical section of the code in order to make it thread safe.
+
+**ThreadLocal class** provides thread-local variables where each thread that accesses one (via its get or set method) has its own, independently initialized copy of the variable. Since each and every thread has its own copy of the object so explicit synchronization is not needed to provide thread safety.
+
+An important characteristic  about **ThreadLocal variable** is the global access. Any **ThreadLocal variable** is global to the thread. It can be accessed anywhere from the thread. If, from a thread several methods residing in different classes are called, **ThreadLocal variable** will be visible to all those methods. There is no need to pass the **ThreadLocal variable** as a parameter.
+
+At the same time any **Threadlocal variable** is local to a thread. If there are 10 threads spawned all the 10 threads will have their own **ThreadLocal variable**. One thread can not access/modify other thread's **ThreadLocal variables**.
+
+## Creating ThreadLocal variables:
+
+```java
+private static final ThreadLocal<String> threadLocalVar = new ThreadLocal<String>();
+```
+
+Here I have created a **ThreadLocal variable** called threadLocalVar which will store a String value.
+
+##Setting and accessing the value:
+
+Once a **ThreadLocal instance** is created, its set method can be used to set a value.
+
+```java
+threadLocalVar.set("This is a thread local variable");
+```
+
+get method is used to read the value, note that get method returns the value in the current thread's copy of this **ThreadLocal variable**. 
+
+**Bridje Framework** improve **Threadlocal** implementation at a so-called class  **ThreadLocalStorage**, here it is define **ThreadLocal variable** Of the following way:
+
+```java
+package org.bridje.ioc.thls.impl;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+class ThreadLocalStorage
+{
+    private final ThreadLocal<Map<Class,List<Object>>> threadLocalStorage;
+
+    public ThreadLocalStorage()
+    {
+        threadLocalStorage = new ThreadLocal<>();
+    }
+
+    public <T> T get(Class<T> cls)
+    {
+        Map<Class, List<Object>> map = threadLocalStorage.get();
+        if(map != null)
+        {
+            List<Object> objects = map.get(cls);
+            if(objects != null && !objects.isEmpty())
+            {
+                return (T)objects.get(objects.size()-1);
+            }
+        }
+        return null;
+    }
+    
+    public <T> void pop(Class<T> cls)
+    {
+        Map<Class, List<Object>> map = threadLocalStorage.get();
+        if(map != null)
+        {
+            List<Object> objects = map.get(cls);
+            if(objects != null && !objects.isEmpty())
+            {
+                objects.remove(objects.size()-1);
+            }
+        }
+    }
+
+    public <T> void put(Class<T> cls, T obj)
+    {
+        Map<Class, List<Object>> map = threadLocalStorage.get();
+        if(map == null)
+        {
+            map = new HashMap<>();
+            threadLocalStorage.set(map);
+        }
+        List<Object> objects = map.get(cls);
+        if(objects == null)
+        {
+            objects = new ArrayList<>();
+            map.put(cls, objects);
+        }
+        objects.add(obj);
+    }
+}
+```
+
+The **threadLocalStorage** variable will store a group of key/value pairs (also known as entries), in this case the keys are **class**, the values are a object list of the class that represents key. the key identifies an entry, a map cannot contain duplicate keys.
+
+
+A so-called service exists **ThlsServiceImpl** that use the class **ThreadLocalStorage** , this service implements a so-called interface **ThlsService**. 
+
+```java
+package org.bridje.ioc.thls.impl;
+
+import org.bridje.ioc.Component;
+import org.bridje.ioc.thls.ThlsAction;
+import org.bridje.ioc.thls.ThlsService;
+
+@Component
+class ThlsServiceImpl implements ThlsService
+{
+    private final ThreadLocalStorage threadLocalStorage;
+
+    public ThlsServiceImpl()    //Create instance of class ThreadLocalStorage
+    {
+        threadLocalStorage = new ThreadLocalStorage();
+    }
+    
+	/**
+     * This method puts all the data objects on the internal thread
+     * local storage an executes the {@link ThlsAction}.
+     * <p>
+     * @param <T>    The type of the resulting object for the action.
+     * @param <D>    The type of the data to be put in the thread.
+     * @param action The action to be executed.
+     * @param cls    The class of the data to be put in the thread.
+     * @param data   The data that must be available for the action.
+     * <p>
+     * @return The object returned by the {@link ThlsAction#execute()} method.
+     * <p>
+     * @throws Exception If {@link ThlsAction#execute()} throw an exception.
+     */
+    @Override
+    public <T, D> T doAs(ThlsAction<T> action, Class<D> cls, D data) throws Exception
+    {
+	    threadLocalStorage.put(cls, data);
+        try
+        {
+            return action.execute();
+        }
+        catch(Exception ex)
+        {
+            throw ex;
+        }
+        finally
+        {
+            threadLocalStorage.pop(cls);
+        }
+    }
+	
+	
+    /**
+     * Get the last object of the specified class that was put in the thread local
+     * storage.
+     * <p>
+     * @param <T> The type of the object to look for.
+     * @param cls The class of the object to look for.
+     * <p>
+     * @return The last object of the specified class that was put in the thread local
+     *         storage, or null if none can be found.
+     */
+    @Override
+    public <T> T get(Class<T> cls)
+    {
+        return threadLocalStorage.get(cls);
+    }
+}
+
+```
+
+
+
+
+
+
+
+ 
+
+ 
+
+
+
+
+
+
+
+
+
