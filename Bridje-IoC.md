@@ -546,27 +546,29 @@ class ThreadLocalStorage
 
 The **threadLocalStorage** variable will store a group of key/value pairs (also known as entries), in this case the keys are **class**, the values are a object list of the class that represents key. the key identifies an entry, a map cannot contain duplicate keys.
 
-
-A so-called service exists **ThlsServiceImpl** that use the class **ThreadLocalStorage** , this service implements a so-called interface **ThlsService**. 
+If we want to make use of **ThreadLocal** variable , then we used **Thls** class, this class have two methods very important,  **get** and **doAs**. 
 
 ```java
-package org.bridje.ioc.thls.impl;
-
-import org.bridje.ioc.Component;
-import org.bridje.ioc.thls.ThlsAction;
-import org.bridje.ioc.thls.ThlsService;
-
-@Component
-class ThlsServiceImpl implements ThlsService
+public class Thls
 {
-    private final ThreadLocalStorage threadLocalStorage;
+    private static ThlsService thlsServ;
 
-    public ThlsServiceImpl()    //Create instance of class ThreadLocalStorage
+    /**
+     * Get the last object of the cls Class that was put in the thread local
+     * storage.
+     * <p>
+     * @param <T> The type of the object to look for.
+     * @param cls The class of the object to look for.
+     * <p>
+     * @return The last object of the specified class that was put in the thread
+     *         local storage, or null if none can be found.
+     */
+    public static <T> T get(Class<T> cls)
     {
-        threadLocalStorage = new ThreadLocalStorage();
+       .... 
     }
-    
-	/**
+
+    /**
      * This method puts all the data objects on the internal thread
      * local storage an executes the {@link ThlsAction}.
      * <p>
@@ -580,43 +582,36 @@ class ThlsServiceImpl implements ThlsService
      * <p>
      * @throws Exception If {@link ThlsAction#execute()} throw an exception.
      */
-    @Override
-    public <T, D> T doAs(ThlsAction<T> action, Class<D> cls, D data) throws Exception
+    public static <T, D> T doAs(ThlsAction<T> action, Class<D> cls, D data) throws Exception
     {
-	    threadLocalStorage.put(cls, data);
-        try
-        {
-            return action.execute();
-        }
-        catch(Exception ex)
-        {
-            throw ex;
-        }
-        finally
-        {
-            threadLocalStorage.pop(cls);
-        }
-    }
-	
-	
-    /**
-     * Get the last object of the specified class that was put in the thread local
-     * storage.
-     * <p>
-     * @param <T> The type of the object to look for.
-     * @param cls The class of the object to look for.
-     * <p>
-     * @return The last object of the specified class that was put in the thread local
-     *         storage, or null if none can be found.
-     */
-    @Override
-    public <T> T get(Class<T> cls)
-    {
-        return threadLocalStorage.get(cls);
+       .... 
     }
 }
+```
+
+Let's suppose to have a method that accesses a connection of database. The database connection must not be used from varied thread at the same time, the best is that each thread have your own connection in order to avoid problems. Let's look at the following code where we applied **ThreadLocal** variables:
+
+This code is without **ThreadLocal** variable
+```java
+Connection  cn = CreateConnection(dsn);  //Create database connection 
+Record user = FindUserFromKey('1',cn);  //Search one user with primary key "1"
+```
+
+Let's see the code applying **ThreadLocal** variables:
+```java
+Connection  cn = CreateConnection(dsn);  //Create database connection 
+Thls.doAs(()->{                          //Save database connection for the thread, and execute **FindUserFromKey** method
+    return FindUserFromKey('1',cn)
+}, Connection.class, cn);
 
 ```
+
+If sometime this thread I need the connection, then we get it from the following way:
+```java
+Connection  cn =  Thls.get(Connection.class);  //return database connection for the thread
+``` 
+
+
 
 
 
