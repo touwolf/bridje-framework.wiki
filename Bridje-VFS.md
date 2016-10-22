@@ -19,22 +19,37 @@ This pages explains the basic concepts of **Bridje VFS** if you whant a quicksta
 
 **Bridje VFS** provides a unified file tree for the framework and your application. Instead of working with physical files directly you can mount folders and class path resources into any path you whant inside the VFS tree and then others components can pull the information from there.
 
+Let's suppose that our application needs to interact with a set of folders in run time. We will make use of **Bridje VFS** to create a tree united of the file that you contain these folders. We are going to suppose that our folder of resources is the following:
+
+ resources
+   |_other
+   |   |_level1 
+   |   |   |_file1.txt
+   |   |_file.txt
+   |
+   |_vfs
+      |_classpath-sources.properties  
+ 
+ We will make out all of the operations of **Bridje VFS** with this tree.
+	  
+   
 ## Mounting Folders and classpath resources.
 
 Mounting folders into the VFS tree is easy you here is an example:
 
 ```java
-Ioc.context().find(VfsService.class).mountFile("/path/to/virtual/folder", new File("some/physical/folder"));
+Ioc.context().find(VfsService.class).mountFile("/path/to/virtual/resources", new File("some/physical/resources"));
 ```
 
-After this you can access the content of **some/physical/folder** like if it is in the **/path/to/virtual/folder** path.
+After this you can access the content of **some/physical/resources** like if it is in the **/path/to/virtual/resources** path.
+
 
 ## Finding files and folders.
 
 If you want to find a folder inside of the VFS tree, then you can make it out of the following way:
 
 ```java
-  VFolder f = Ioc.context().find(VfsService.class).findFolder(folderpath);   //folderpath is a string param, represent the path to the folder. 
+  VFolder f = Ioc.context().find(VfsService.class).findFolder("/path/to/virtual/resources/other/level1"); //finding level1 folder   
 ```
 
 This action return **VFolder** object  as a result of the quest.
@@ -42,31 +57,43 @@ This action return **VFolder** object  as a result of the quest.
 If you want to find a file inside of the VFS tree, then you can make it out of the following way:
 
 ```java
-  VFile f = Ioc.context().find(VfsService.class).findFile(filepath);   //filepath is a string param, represent the path to the folder. 
+  VFile f = Ioc.context().find(VfsService.class).findFile("/path/to/virtual/resources/other/file1.txt");  //finding file1.txt file 
 ```
 
 This action return **VFile** object  as a result of the quest.
 
 
-## Navigating the VFS tree.
-
-TODO
 
 ## Reading files into classes.
 
 If you want to read any file inside of the VFS tree, then you can make it out of the following way:
-
+  
+  
 ```java
-  resultCls f = Ioc.context().find(VfsService.class).readFile(filepath, resultCls.class);    //filepath is a string param, represent the path to the file, and resultCls represent result class that the files need to be parsed to. This action return the file founded or null if it does not exists.  
-  System.out.println(f.property1);                                                          //Acceding to a property of f object that belong resultCls class.
+
+  try {
+   Properties f = Ioc.context().find(VfsService.class).readFile("/path/to/virtual/resources/vfs/classpath-sources.properties", Properties.class);    // Reading  classpath-sources.properties, this file contain classpath sources.
+   System.out.println(f.getProperty("/other"));                                                                                                      // We want to know the complete path of (/other), this action return (/resources/other)
+  }catch (IOException e) {
+    System.out.println(e.getMessage()); 
+  } 
   
 ```
+  
+ 
 
 If you want to write object content inside any file of the VFS tree, then you make it out of the following way:
 
 ```java
-  Ioc.context().find(VfsService.class).writeFile(filepath, objectcontent);    //filepath is a string param, represent the path to the file, and objectcontent represent the object content that we want to write inside of the file.  
-                                         
+  
+  Properties prop = new Properties();
+  prop.put("/level1", "/resources/other/level1"); 
+  
+  try {
+   Ioc.context().find(VfsService.class).writeFile("/path/to/virtual/resources/vfs/classpath-sources.properties", prop);    //Writing inside classpath-sources.properties. We created one new classpath source (/level1).  
+  }catch(IOException e) {
+    System.out.println(e.getMessage()); 
+  } 
   
 ```
 

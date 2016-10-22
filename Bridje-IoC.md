@@ -593,15 +593,15 @@ Let's suppose to have a method that accesses a connection of database. The datab
 
 This code is without **ThreadLocal** variable
 ```java
-Connection  cn = CreateConnection(dsn);  //Create database connection 
-Record user = FindUserFromKey('1',cn);  //Search one user with primary key "1"
+Connection  cn = createconnection(dsn);  //Create database connection 
+Record user = finduserfromkey('1',cn);  //Search one user with primary key "1"
 ```
 
 Let's see the code applying **ThreadLocal** variables:
 ```java
-Connection  cn = CreateConnection(dsn);  //Create database connection 
+Connection  cn = createconnection(dsn);  //Create database connection 
 Thls.doAs(()->{                          //Save database connection for the thread, and execute **FindUserFromKey** method
-    return FindUserFromKey('1',cn)
+    return finduserfromkey('1',cn)
 }, Connection.class, cn);
 
 ```
