@@ -63,19 +63,17 @@ First we searched the folder.
    
 ```
 
-  In this case return the level1 folder, we can use anyone regular expression for the quest. 
+In this case return the level1 folder, we can use anyone regular expression for the quest. 
   
-  Let's suppose that we want to find all of the files of this folder with extension .txt.
+Let's suppose that we want to find all of the files of this folder with extension .txt.
   
   ```java
   VFolder f = Ioc.context().find(VfsService.class).findFolder("/path/to/virtual/resources/other"); //finding **other** folder
 
   List<VFile> files = folder.listFiles("*.txt");      //This action return a List of VFile representing the child files of this folder.
-      
+  ```
   
-```
-  
-  In this case return the **file.txt** file.  We can utilize complex regular expressions in the quests with the methods (**listFolders**, **listFiles**).
+In this case return the **file.txt** file.  We can utilize complex regular expressions in the quests with the methods (**listFolders**, **listFiles**).
 
 
 
