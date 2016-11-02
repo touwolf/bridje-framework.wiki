@@ -52,7 +52,32 @@ If you want to find a folder inside of the VFS tree, then you can make it out of
   VFolder f = Ioc.context().find(VfsService.class).findFolder("/path/to/virtual/resources/other/level1"); //finding level1 folder   
 ```
 
-This action return **VFolder** object  as a result of the quest.
+This action return **VFolder** object  as a result of the quest. Let's suppose that we want to access the childs folders of any folder, in this case we will examine the folder **"/path/to/virtual/resources/other"**.
+
+First we searched the folder.
+
+```java
+  VFolder f = Ioc.context().find(VfsService.class).findFolder("/path/to/virtual/resources/other"); //finding **other** folder
+
+  List<VFolder> folds = folder.listFolders("*");      //This action return a List of VFolders representing the child folders of this folder, the param represent the regular expression to match the child folders relative path.
+   
+```
+
+  In this case return the level1 folder, we can use anyone regular expression for the quest. 
+  
+  Let's suppose that we want to find all of the files of this folder with extension .txt.
+  
+  ```java
+  VFolder f = Ioc.context().find(VfsService.class).findFolder("/path/to/virtual/resources/other"); //finding **other** folder
+
+  List<VFile> files = folder.listFiles("*.txt");      //This action return a List of VFile representing the child files of this folder.
+      
+  
+```
+  
+  In this case return the **file.txt** file.  We can utilize complex regular expressions in the quests with the methods (**listFolders**, **listFiles**).
+
+
 
 If you want to find a file inside of the VFS tree, then you can make it out of the following way:
 
@@ -61,6 +86,7 @@ If you want to find a file inside of the VFS tree, then you can make it out of t
 ```
 
 This action return **VFile** object  as a result of the quest.
+
 
 
 
