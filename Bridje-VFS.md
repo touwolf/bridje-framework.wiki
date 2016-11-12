@@ -35,7 +35,7 @@ Let's suppose that our application needs to interact with a set of folders in ru
    
 ## Mounting Folders and classpath resources.
 
-Mounting folders into the VFS tree is easy you here is an example:
+Mounting folders into the **VFS tree** is easy you here is an example:
 
 ```java
 Ioc.context().find(VfsService.class).mountFile("/path/to/virtual/resources", new File("some/physical/resources"));
