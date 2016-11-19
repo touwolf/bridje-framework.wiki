@@ -21,6 +21,7 @@ This pages explains the basic concepts of **Bridje VFS** if you whant a quicksta
 
 Let's suppose that our application needs to interact with a set of folders in run time. We will make use of **Bridje VFS** to create a tree united of the file that you contain these folders. We are going to suppose that our folder of resources is the following:
 
+
  resources
    |_other
    |   |_level1 
@@ -33,6 +34,8 @@ Let's suppose that our application needs to interact with a set of folders in ru
    |	   
    |_other1
       |_file.properties  
+
+
  
  We will make out all of the operations of **Bridje VFS** with this tree.
 	  
