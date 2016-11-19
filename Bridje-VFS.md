@@ -25,10 +25,14 @@ Let's suppose that our application needs to interact with a set of folders in ru
    |_other
    |   |_level1 
    |   |   |_file1.txt
+   |   |   |-file2.txt 
    |   |_file.txt
-   |
-   |_vfs
-      |_classpath-sources.properties  
+   |   |
+   |   |-level2
+   |   |-level3
+   |	   
+   |_other1
+      |_file.properties  
  
  We will make out all of the operations of **Bridje VFS** with this tree.
 	  
@@ -59,21 +63,21 @@ First we searched the folder.
 ```java
   VFolder f = Ioc.context().find(VfsService.class).findFolder("/path/to/virtual/resources/other"); //finding **other** folder
 
-  List<VFolder> folds = folder.listFolders("*");      //This action return a List of VFolders representing the child folders of this folder, the param represent the regular expression to match the child folders relative path.
+  List<VFolder> folds = f.listFolders("*1");      //This action return a List of VFolders representing the child folders of this folder, the param represent the regular expression to match the child folders relative path.
    
 ```
 
-In this case return the level1 folder, we can use anyone regular expression for the quest. 
+In this case return the **level1** folder, we can use anyone regular expression for the quest. 
   
 Let's suppose that we want to find all of the files of this folder with extension .txt.
   
   ```java
-  VFolder f = Ioc.context().find(VfsService.class).findFolder("/path/to/virtual/resources/other"); //finding **other** folder
+  VFolder f = Ioc.context().find(VfsService.class).findFolder("/path/to/virtual/resources/other/level1"); //finding **level1** folder
 
-  List<VFile> files = folder.listFiles("*.txt");      //This action return a List of VFile representing the child files of this folder.
+  List<VFile> files = f.listFiles("*.txt");      //This action return a List of VFile representing the child files of this folder.
   ```
   
-In this case return the **file.txt** file.  We can utilize complex regular expressions in the quests with the methods (**listFolders**, **listFiles**).
+In this case return the **file1.txt** and **file2.txt** file.  We can utilize complex regular expressions in the quests with the methods (**listFolders**, **listFiles**).
 
 
 
@@ -96,8 +100,8 @@ If you want to read any file inside of the VFS tree, then you can make it out of
 ```java
 
   try {
-   Properties f = Ioc.context().find(VfsService.class).readFile("/path/to/virtual/resources/vfs/classpath-sources.properties", Properties.class);    // Reading  classpath-sources.properties, this file contain classpath sources.
-   System.out.println(f.getProperty("/other"));                                                                                                      // We want to know the complete path of (/other), this action return (/resources/other)
+   Properties f = Ioc.context().find(VfsService.class).readFile("/path/to/virtual/resources/other1/file.properties", Properties.class);    // Reading  file.properties.
+   System.out.println(f.getProperty("prop1"));                                                                                         //  Return the value of property prop1
   }catch (IOException e) {
     System.out.println(e.getMessage()); 
   } 
@@ -111,10 +115,10 @@ If you want to write object content inside any file of the VFS tree, then you ma
 ```java
   
   Properties prop = new Properties();
-  prop.put("/level1", "/resources/other/level1"); 
+  prop.put("prop2", "Value2"); 
   
   try {
-   Ioc.context().find(VfsService.class).writeFile("/path/to/virtual/resources/vfs/classpath-sources.properties", prop);    //Writing inside classpath-sources.properties. We created one new classpath source (/level1).  
+   Ioc.context().find(VfsService.class).writeFile("/path/to/virtual/resources/other1/file.properties", prop);    //Writing inside file.properties prop2 property.  
   }catch(IOException e) {
     System.out.println(e.getMessage()); 
   } 
