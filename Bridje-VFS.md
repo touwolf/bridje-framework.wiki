@@ -103,7 +103,7 @@ If you want to read any file inside of the VFS tree, then you can make it out of
 ```java
 
   try {
-   Properties f = Ioc.context().find(VfsService.class).readFile("/path/to/virtual/resources/other1/file.properties", Properties.class);    // Reading  file.properties.
+   Properties f = Ioc.context().find(VfsService.class).readFile("/path/to/virtual/resources/other1/file.properties", Properties.class);    // Reading  file.properties. The second parameter is the result class that the files need to be parsed to.
    System.out.println(f.getProperty("prop1"));                                                                                         //  Return the value of property prop1
   }catch (IOException e) {
     System.out.println(e.getMessage()); 
