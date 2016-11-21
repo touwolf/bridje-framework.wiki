@@ -1,6 +1,6 @@
 # Introduction
 
-Bridje ORM is a Hibernate, JPA like Object Relational Mapping framework for Bridje, it can be used with maven from central repository.
+**Bridje ORM** is a Hibernate, JPA like Object Relational Mapping framework for Bridje, it can be used with maven from central repository.
 
 ```xml
     <dependencies>
@@ -15,8 +15,8 @@ Bridje ORM is a Hibernate, JPA like Object Relational Mapping framework for Brid
 ```
 ## Entitys
 
-Bridje ORM use entitys as the mapping concepto of database tables in your code. Entitys has fields that can be mapped to
-table columns, and relations for mapping foreign keys. An entity looks like this.
+**Bridje ORM** use entitys as the mapping concepts of database tables in your code. Entitys has fields that can be mapped to
+table columns, and relations for mapping foreign keys. An entity looks like this:
 
 ```java
 @Entity(table = "users")
@@ -116,7 +116,7 @@ The select update and delete methods are similars.
 
 # Querys
 
-You can perform querys like this.
+You can perform querys like this:
 ```java
 ctx.query(User_.table)
                 .orderBy(User_.age.asc())
