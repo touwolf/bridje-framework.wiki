@@ -83,7 +83,6 @@ Let's suppose that we want to find all of the files of this folder with extensio
 In this case return the **file1.txt** and **file2.txt** file.  We can utilize complex regular expressions in the quests with the methods (**listFolders**, **listFiles**).
 
 
-
 If you want to find a file inside of the VFS tree, then you can make it out of the following way:
 
 ```java
@@ -93,6 +92,74 @@ If you want to find a file inside of the VFS tree, then you can make it out of t
 This action return **VFile** object  as a result of the quest.
 
 
+## Creating folders and files.
+
+if you want to create a new folder, then you can make it out of the following way:
+
+```java
+    
+	try {
+     VFolder f = Ioc.context().find(VfsService.class).mkDir("/path/to/virtual/resources/folder");
+        
+    } catch (IOException e) {
+     System.out.println(e.getMessage());
+    }
+```
+
+if you want to create a new file, then you can make it out of the following way:
+
+```java
+    
+	try {
+     VFile f = Ioc.context().find(VfsService.class).createNewFile("/path/to/virtual/resources/folder/file.txt");
+        
+    } catch (IOException e) {
+     System.out.println(e.getMessage());
+    }
+```
+
+##Moving, copying, and deleting files.
+
+if you want to copy a file to another path, then you can make it out of the following way:
+
+```java
+    
+	VFile f = Ioc.context().find(VfsService.class).findFile("/path/to/virtual/resources/folder/file.txt");   //file that we will copy 
+    VFolder fold = Ioc.context().find(VfsService.class).findFolder("/path/to/virtual/resources/other");      //Folder final destination
+            
+    try {
+      f.copyTo(fold);
+    } catch (Exception e) {
+      System.out.println(e.getMessage());  
+    }
+```
+
+Now we will move a file to another path:
+
+```java
+    
+	VFile f = Ioc.context().find(VfsService.class).findFile("/path/to/virtual/resources/folder/file.txt");     //file that we will move 
+    VFolder fold = Ioc.context().find(VfsService.class).findFolder("/path/to/virtual/resources/other/level1"); //Folder final destination
+            
+    try {
+      f.moveTo(fold);
+    } catch (Exception e) {
+      System.out.println(e.getMessage());  
+    }
+```
+
+Now we will delete a file:
+
+```java
+    
+	VFile f = Ioc.context().find(VfsService.class).findFile("/path/to/virtual/resources/other/level1/file.txt");   //file that we will delete 
+             
+    try {
+      f.delete();
+    } catch (Exception e) {
+      System.out.println(e.getMessage());  
+    }
+```
 
 
 ## Reading files into classes.
@@ -110,8 +177,26 @@ If you want to read any file inside of the VFS tree, then you can make it out of
   } 
   
 ```
-  
+
+Reading files with InputStream class:
  
+ ```java
+
+  try {
+    VFile f = Ioc.context().find(VfsService.class).findFile("/path/to/virtual/resources/other/level1/file1.txt");
+    InputStream input = f.openForRead();
+    DataInputStream data = new DataInputStream(input);
+    System.out.println(data.readLine());        //Print text content of file1.txt                                                                     
+    data.close();
+  }catch(IOException e) {
+    System.out.println(e.getMessage()); 
+  } 
+  
+```
+ 
+
+  
+## Writing object content inside any file. 
 
 If you want to write object content inside any file of the VFS tree, then you make it out of the following way:
 
@@ -127,5 +212,38 @@ If you want to write object content inside any file of the VFS tree, then you ma
   } 
   
 ```
+
+Writing files with OutputStream:
+
+```java
+   
+   try {
+     VFile f = Ioc.context().find(VfsService.class).findFile("/path/to/virtual/resources/other/level1/file2.txt");
+     OutputStream output = f.openForWrite();
+     DataOutputStream data = new DataOutputStream(output);
+     data.writeChars("Text content of file");                 //Write text content to file2.txt.         
+     data.close();
+    }catch(IOException e) {
+     System.out.println(e.getMessage()); 
+    } 
+	
+```		
+
+
+## Creating and writing object content at the same time.
+
+```java   
+  Properties prop = new Properties();
+  prop.put("prop3", "Value3"); 
+  
+  try {
+   Ioc.context().find(VfsService.class).createAndWriteNewFile("E:\\virtualresources\\other1\\file1.properties", prop);    //Creating and Writing inside file1.properties at the same time.  
+  }catch(IOException e) {
+   System.out.println(e.getMessage()); 
+  } 
+```
+
+
+
 
 
