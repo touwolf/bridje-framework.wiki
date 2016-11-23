@@ -178,7 +178,7 @@ If you want to read any file inside of the VFS tree, then you can make it out of
   
 ```
 
-Reading files with InputStream class:
+##Reading files with InputStream class.
  
  ```java
 
@@ -191,6 +191,43 @@ Reading files with InputStream class:
   }catch(IOException e) {
     System.out.println(e.getMessage()); 
   } 
+  
+```
+
+##Reading **MultiVFile files**.
+
+Let's suppose the following situation.
+
+We want to mount the folder resources and the following folder in the VFS:
+
+```
+ resources1
+   |	   
+   |_other1
+      |_file.properties  
+```
+
+Now we want to read the file **file.properties**, as you find this file in several sources **(/resources/other1/file.properties, /resources1/other1/file.properties)** , it is considered that he is a **MultiVfile**.  
+
+Let's see the code:
+
+```java
+
+ Ioc.context().find(VfsService.class).mountFile("/path/to/virtual/resources", new File("some/physical/resources"));
+ Ioc.context().find(VfsService.class).mountFile("/path/to/virtual/resources", new File("some/physical/resources1"));
+
+ try {
+   List<Properties> list = Ioc.context().find(VfsService.class).readAllFiles("/path/to/virtual/resources/other1/file.properties", Properties.class); //Return a list with the readings of all of the files. 
+   
+   /**
+     * Finds the virtual file by the given path. And reads it content to a new
+     * instance of the result class, if the file is a MultiVFile it reads the
+     * content of all the files represented by it.
+    */   
+ 
+ } catch (IOException e) {
+   System.out.println(e.getMessage());
+ }
   
 ```
  
@@ -213,7 +250,7 @@ If you want to write object content inside any file of the VFS tree, then you ma
   
 ```
 
-Writing files with OutputStream:
+##Writing files with OutputStream:
 
 ```java
    
