@@ -8,7 +8,7 @@ Bridje HTTP is a small lightweight http server based on netty.
         <dependency>
             <groupId>org.bridje</groupId>
             <artifactId>bridje-http</artifactId>
-            <version>0.2.3</version>
+            <version>0.3.0</version>
         </dependency>
         ....
     </dependencies>
