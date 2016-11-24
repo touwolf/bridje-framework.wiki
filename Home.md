@@ -8,6 +8,7 @@ Welcome to the Bridje Framework wiki!
 *  [[Bridje HTTP|Bridje-HTTP]] HTTP Server based on Netty.
 *  [[Bridje JDBC|Bridje-JDBC]] JDBC pooled data sources and configuration.
 *  [[Bridje ORM|Bridje-ORM]] Hibernate, JPA like Object Relational Mapping Framework.
+*  [[Bridje EL|Bridje-EL]] Java Unified Expression Language integration with Bridje to support web views.
 *  [[Bridje Web|Bridje-Web]] A Model-View-Controller and Components Framework for Web Applications.
 
 ## Maven Plugin
