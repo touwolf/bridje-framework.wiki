@@ -8,7 +8,7 @@
         <dependency>
             <groupId>org.bridje</groupId>
             <artifactId>bridje-orm</artifactId>
-            <version>0.2.3</version>
+            <version>0.3.0</version>
         </dependency>
         ....
     </dependencies>
