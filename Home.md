@@ -15,8 +15,12 @@ Welcome to the Bridje Framework wiki!
 
 ## XML Schemas
 
-* JDBC Config [http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.2.3/bridje-jdbc-0.2.3-config.xsd](http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.2.3/bridje-jdbc-0.2.3-config.xsd)
-* HTTP Config [http://repo1.maven.org/maven2/org/bridje/bridje-http/0.2.2/bridje-http-0.2.3-config.xsd](http://repo1.maven.org/maven2/org/bridje/bridje-http/0.2.3/bridje-http-0.2.3-config.xsd)
+* HTTP Config [http://repo1.maven.org/maven2/org/bridje/bridje-http/0.3.0/bridje-http-0.3.0-config.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-http/0.3.0/bridje-http-0.3.0-config.xsd)
+* JDBC Config [http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.3.0/bridje-jdbc-0.3.0-config.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.3.0/bridje-jdbc-0.3.0-config.xsd)
+* ORM Model [http://repo1.maven.org/maven2/org/bridje/bridje-orm/0.3.0/bridje-orm-0.3.0-model.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-orm/0.3.0/bridje-orm-0.3.0-model.xsd)
+* ORM Custom Data Types [http://repo1.maven.org/maven2/org/bridje/bridje-orm/0.3.0/bridje-orm-0.3.0-datatypes.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-orm/0.3.0/bridje-orm-0.3.0-datatypes.xsd)
+* Web Views [http://repo1.maven.org/maven2/org/bridje/bridje-web/0.3.0/bridje-web-0.3.0-view.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-web/0.3.0/bridje-web-0.3.0-view.xsd)
+* Web Themes [http://repo1.maven.org/maven2/org/bridje/bridje-web/0.3.0/bridje-web-0.3.0-theme.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-web/0.3.0/bridje-web-0.3.0-theme.xsd)
 
 ## Framework Structure
 
