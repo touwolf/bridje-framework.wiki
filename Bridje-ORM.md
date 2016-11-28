@@ -26,15 +26,25 @@ First we created Group entity.
 @Entity(table = "groups")     //entity for groups table. 
 public class Group
 {
-    @Key                      //Identifying primary key
+
+    @DbObject
+    public static Table<Group> TABLE;                   //Identifying the type of the entity that the table is mapped to (Group).
+
+    @DbObject("id")
+    public static TableNumberColumn<Group, Integer> ID; //This field represents the name of the java field that corresponds to the injected TableColumn(id), it is a numerical column. 
+
+    @DbObject("name")
+    public static TableStringColumn<Group> NAME;        //This field represents the name of the java field that corresponds to the injected TableColumn(name), it is a string column.
+
+    @Key                                                //Identifying primary key
     @Field
     private Long id;
 
-    @Field                    //Each field is an private attribute of the Group class.
+    @Field                                              //Each field is an private attribute of the Group class.
     private String name;
 	
 	
-	public Group(Long id, String name)  //Object Constructor
+	public Group(Long id, String name)                  //Object Constructor
     {
         this.id = id;
         this.name = name;
@@ -45,7 +55,7 @@ public class Group
         return id;
     }
 
-    public void setId(Long id)
+    public void setId(Long id)                         //set and get methods for every field or attribute
     {
         this.id = id;
     }
@@ -68,9 +78,57 @@ Let's see User entity.
  
 
 ```java
-@Entity(table = "users")
+@Entity(table = "users")          //entity for users table. 
 public class User
 {
+    @DbObject
+    public static Table<User> TABLE;                      //Identifying the type of the entity that the table is mapped to (User).
+
+    @DbObject("id")
+    public static TableNumberColumn<User, Long> ID;
+
+    @DbObject("name")
+    public static TableStringColumn<User> NAME;
+
+    @DbObject("clasif")
+    public static TableColumn<User, Character> CLASIF;
+    
+    @DbObject("enable")
+    public static TableColumn<User, Boolean> ENABLED;
+
+    @DbObject("counts")
+    public static TableNumberColumn<User, Byte> COUNTS;
+    
+    @DbObject("age")
+    public static TableNumberColumn<User, Short> AGE;
+
+    @DbObject("mins")
+    public static TableNumberColumn<User, Integer> MINS;
+
+    @DbObject("year")
+    public static TableNumberColumn<User, Long> YEAR;
+
+    @DbObject("credit")
+    public static TableNumberColumn<User, Float> CREDIT;
+
+    @DbObject("money")
+    public static TableNumberColumn<User, Double> MONEY;
+
+    @DbObject("birthday")
+    public static TableColumn<User, Date> BIRTHDAY;
+
+    @DbObject("updated")
+    public static TableColumn<User, java.sql.Date> UPDATED;
+
+    @DbObject("created")
+    public static TableColumn<User, Timestamp> CREATED;
+
+    @DbObject("hour")
+    public static TableColumn<User, Time> HOUR;
+    
+    @DbObject("group")                                       //Identifying the field that represents the relation with the User entity.
+    public static TableRelationColumn<User, Group> GROUP;     
+	
     @Key
     @Field
     private Long id;
@@ -103,7 +161,7 @@ public class User
     private Double money;
     
     @Field
-    private Date brithday;
+    private Date birthday;
     
     @Field
     private java.sql.Date updated;
@@ -114,7 +172,7 @@ public class User
     @Field
     private Time hour;
     
-    @Field(column = "id_group")      //The relation is with Group entity, the foreign key is **id_group**.
+    @Field(column = "id_group")      //The relation is with the entity Group, the foreign key is **id_group**.
     private Group group;             
     
 	/*
@@ -145,28 +203,56 @@ In order to create, read, update and delete entitys you must have access to an E
 You can call the fixTable method to create the necesary tables into the database before you can do any CRUD operation.
 
 ´´´java
-        ctx.fixTable(User.class);
-        ctx.fixTable(Group.class);
+        ctx.fixTable(Group.TABLE);
+        ctx.fixTable(User.TABLE);
 ´´´
 
 This code will create the specified table if it does not exists, if the table alrready exists in the database the framework will attempt to create any column or index that is missing.
 
-In order to insert an entity you must call the insert method.
+#Inserting and updating an entity.
+
+In order to insert an entity you must call the insert method:
+
 ```java
-        Group group = new Group(1l, "Admins");
+        Group group = new Group(2, "admin");
         ctx.insert(group);
 ```
 
-The select update and delete methods are similars.
+Updating an entity:
+
 ```java
-        User user = ctx.findOne(User.class, 1l);
-        .....
-        ctx.update(user);
-        //or
-        ctx.update(user, user.getId());
-        .....
-        ctx.delete(user);
+        Group group = ctx.find(Group.TABLE, 2);
+        group.setName("especial admins");
+        ctx.update(group);                      //or ctx.update(group, group.getId()); 
+        
 ```
+
+#Deleting an entity.
+
+```java
+        Group group = ctx.find(Group.TABLE, 2);
+        ctx.delete(group);
+        
+```
+
+#Inserting relations.
+
+```java
+    User user = new User();
+    user.setId(Long.MIN_VALUE);
+    user.setName("admin");                   //We can save the rest of the attributes if we desired.
+	
+	/*
+	*  Others set methods (for example: user.setBirthday(new Date(1983, 12, 4)), user.setEnable(1), .......)
+	*/
+  
+    Group group = ctx.find(Group.TABLE, 2);
+    user.setGroup(group);                   //saving relation. 
+    ctx.insert(user);                       //Creating the firt user.
+        
+```
+
+
 
 # Querys
 
