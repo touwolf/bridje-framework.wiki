@@ -206,7 +206,7 @@ You can call the fixTable method to create the necesary tables into the database
 ```java
         ctx.fixTable(Group.TABLE);
         ctx.fixTable(User.TABLE);
-´´´
+```
 
 This code will create the specified table if it does not exists, if the table alrready exists in the database the framework will attempt to create any column or index that is missing.
 
