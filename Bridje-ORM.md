@@ -240,7 +240,7 @@ Updating an entity:
 ```java
     User user = new User();
     user.setId(Long.MIN_VALUE);
-    user.setName("admin");                   //We can save the rest of the attributes if we desired.
+    user.setName("admin");                   //We can save the rest of the attributes.
 	
 	/*
 	*  Others set methods (for example: user.setBirthday(new Date(1983, 12, 4)), user.setEnable(1), .......)
@@ -252,18 +252,95 @@ Updating an entity:
         
 ```
 
+Another way to insert relations:
+
+```java
+
+    User user = new User();
+    user.setId(Long.MIN_VALUE);
+    user.setName("admin");
+	
+    Group group = new Group(3, "super admin");  //Insert group
+    ctx.insert(group);
+	
+    user.setGroup(group);                       //Insert relation
+    ctx.insert(user);
+	
+```	
+	
+
 
 
 # Querys
 
+**Basic query:**
+
+```java
+User user = ctx.query(User.TABLE).fetchOne();                      //return the first entity returned by the query.
+
+String name =ctx.query(User.TABLE).fetchOne(User.NAME);            //return the value of the name column.
+
+List<User> users =ctx.query(User.TABLE).fetchAll();                //return List of User entity.
+
+List<String> usersname =ctx.query(User.TABLE).fetchAll(User.NAME); //return List of String with the values of the name column.   
+
+List<User> users =ctx.query(User.TABLE).fetchAll(User.TABLE);      //return List of User entity.
+
+
+```
+
+**Sorted query:**
+
+```java
+      
+
+List<User> users =ctx.query(User.TABLE).orderBy(User.AGE.asc()).fetchAll();               //return ascending List of User entity given for the age field.
+
+List<User> users =ctx.query(User.TABLE).orderBy(User.AGE.desc()).fetchAll();              //return descending List of User entity given for the age field.
+
+
+```
+
+
+**Filtered query:**
+
+```java
+      
+List<User> users =ctx.query(User.TABLE).where(User.NAME.eq("pep")).fetchAll();                      //Return List of User entity where the name field is equal to "pep".
+         
+List<User> users =ctx.query(User.TABLE).where(User.NAME.ne("pep")).fetchAll();                      //Return List of User entity where the name field is not equal to "pep".
+        
+List<User> users =ctx.query(User.TABLE).where(User.NAME.like("%pep%")).fetchAll();                  //Return List of User entity where the name field match with regular expression "%pep%".
+        
+List<User> users =ctx.query(User.TABLE).where(User.NAME.in("pep","pepe")).fetchAll();               //Return List of User entity where the name field is in the list ("pep","pepe").
+        
+List<User> users =ctx.query(User.TABLE).where(User.NAME.notIn("pep","pepe")).fetchAll();            //Return List of User entity where the name field is not the list ("pep","pepe").
+        
+List<User> users =ctx.query(User.TABLE).where(User.NAME.isNull()).fetchAll();                       //Return List of User entity where the name field is null.
+        
+List<User> users =ctx.query(User.TABLE).where(User.NAME.isNotNull()).fetchAll();                    //Return List of User entity where the name field is not null. 
+
+List<User> users =ctx.query(User.TABLE).where(User.NAME.eq("pep").and(User.AGE.gt(35))).fetchAll(); //Return List of User entity where the name field is equal to "pep" and the age field greater than 35.
+        
+List<User> users =ctx.query(User.TABLE).where(User.NAME.eq("pep").and(User.AGE.ge(35))).fetchAll(); //Return List of User entity where the name field is equal to "pep" and the age field greater than or equal 35.
+
+List<User> users =ctx.query(User.TABLE).where(User.NAME.eq("pep").and(User.AGE.lt(35))).fetchAll(); //Return List of User entity where the name field is equal to "pep" and the age field less than 35.
+
+List<User> users =ctx.query(User.TABLE).where(User.NAME.eq("pep").or(User.AGE.le(35))).fetchAll();  //Return List of User entity where the name field is equal to "pep" or the age field less than or equal 35.
+
+```
+
+
+**Join query:**
+
 You can perform querys like this:
 ```java
-ctx.query(User_.table)
-                .orderBy(User_.age.asc())
-                .join(User_.group)
-                .where(Group_.name.eq("Admins 2").or(User_.name.like("%Admin%")))
-                .orderBy(Group_.name.asc())
-                .fetchOne()
+Group group = ctx.query(User.TABLE)
+                .orderBy(User.AGE.asc())
+                .join(User.GROUP)
+                .where(Group.NAME.eq("Admins 2").or(User.NAME.like("%Admin%")))
+                .orderBy(Group.NAME.asc())
+                .fetchOne();
 ```
 
 In this example the User_ class will be generated at compile time by an annotation processor that the framework provides, with this class you can create conditions, order by statements, and joins, to use in your querys.
