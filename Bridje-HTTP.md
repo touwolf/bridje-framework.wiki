@@ -16,7 +16,7 @@ Bridje HTTP is a small lightweight http server based on netty.
 
 ## Handlers
 
-**Bridje HTTP** will take care of the http protocol but your application must handle the requests. The request are handled by a group of bridje-ioc Components witch implements the HttServerHandler interface. They receive an HttpServerContext object witch holds the data for the current request and returns a boolean value indicating when ever the request was handled or not.
+**Bridje HTTP** will take care of the http protocol but your application must handle the requests. The request are handled by a group of bridje-ioc Components that they implements the HttServerHandler interface. They receive an HttpServerContext object with holds the data for the current request and returns a boolean value indicating when ever the request was handled or not.
 
 ```java
 @Component
@@ -38,10 +38,10 @@ class HelloHandler implements HttpServerHandler
 }
 ```
 
-The previous example show how you can create a handler for your application, the handle method will be called by bridje http every time an http request hits the server, the handler will be instantiated only once and this object will handle all the request so you must take care of the multi-thread environment in witch it will run.
+The previous example show how you can create a handler for your application, the handle method will be called by bridje http every time an http request hits the server, the handler will be instantiated only once and this object will handle all the request so you must take care of the multi-thread environment in with it will run.
 
 ## Handler Chain
-Handler can be chained together using bridje ioc @InjectNext annotation like this.
+Handler can be chained together using bridje ioc @InjectNext annotation like this:
 
 ```java
 @Component
@@ -95,7 +95,7 @@ You can add as many handlers as you wish, but take care of the @Priority annotat
 
 ## HttpServerContext 
 
-All handlers receive a HttpServerContext object, This object holds all the data for the current request, the HttpServerContext  object is created for each request. The framework will provide two objects that you can use to control the request, those are HttpServerRequest and HttpServerResponse. You can obtain this objects from the context like this.
+All handlers receive a HttpServerContext object, This object holds all the data for the current request, the HttpServerContext  object is created for each request. The framework will provide two objects that you can use to control the request, those are HttpServerRequest and HttpServerResponse. You can obtain this objects from the context like this:
 
 ```java
     public boolean handle(HttpServerContext context) throws IOException
@@ -108,7 +108,7 @@ All handlers receive a HttpServerContext object, This object holds all the data 
  * HttpServerRequest holds the request headers and body and provides useful methods to access all the http request data.
  * HttpServerResponse holds the data for the http response, you can use this object to set the response headers and render the body of the response.
 
-You can put information in the HttpServerContext by using the set method like this.
+You can put information in the HttpServerContext by using the set method like this:
 
 ```java
     public boolean handle(HttpServerContext context) throws IOException
@@ -146,7 +146,7 @@ To configure bridje http you can create an **http.xml** file in the **etc** virt
 </http:http>
 ```
 
-The framework specs that the http.xml file is in the etc virtual folder you can mount any folder to the etc virtual forlder at runtime like this.
+The framework specs that the http.xml file is in the etc virtual folder you can mount any folder to the etc virtual folder at runtime like this:
 
 ```java
 Ioc.context().find(VfsService.class).mountFile("/etc", new File("path/to/my/config/folder"));
