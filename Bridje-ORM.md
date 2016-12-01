@@ -343,5 +343,31 @@ Group group = ctx.query(User.TABLE)
                 .fetchOne();
 ```
 
-In this example the User_ class will be generated at compile time by an annotation processor that the framework provides, with this class you can create conditions, order by statements, and joins, to use in your querys.
+In this example the User class will be generated at compile time by an annotation processor that the framework provides, with this class you can create conditions, order by statements, and joins, to use in your querys.
+
+
+**Left Join:**
+
+```java
+Group group = ctx.query(User.TABLE)
+                .orderBy(User.AGE.asc())
+                .leftJoin(User.GROUP)                                             //apply leftjoin.
+                .where(Group.NAME.eq("Admins 2").or(User.NAME.like("%Admin%")))
+                .orderBy(Group.NAME.asc())
+                .fetchOne();
+```
+
+**Rigth Join:** 
+
+```java
+Group group = ctx.query(User.TABLE)
+                .orderBy(User.AGE.asc()).
+                .rightJoin(User.GROUP)                                            //apply rigthjoin.          
+                .where(Group.NAME.eq("Admins 2").or(User.NAME.like("%Admin%")))
+                .orderBy(Group.NAME.asc())
+                .fetchOne();
+``` 
+
+
+
 
