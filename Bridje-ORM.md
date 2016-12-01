@@ -189,7 +189,8 @@ public class User
 
 In order to create, read, update and delete entitys you must have access to an EntityContext, An EntityContext can be created like this using the JDBCService from Bridje JDBC.
 
-´´´java
+```java
+
     JdbcService jdbc = Ioc.context().find(JdbcService.class);                  //Get the JdbcService instance.
     DataSourceConfig config = new DataSourceConfig();                          //Create a new DataSource configuration object.
     config.setDriver("org.h2.Driver");                                         //Set the JDBC driver for the connection (ex: com.mysql.jdbc.Driver for MySQL server).
@@ -198,14 +199,14 @@ In order to create, read, update and delete entitys you must have access to an E
     config.setPassword("");                                                    //Set the password.
     DataSource ds = jdbc.createDataSource(config);                             //Create the DataSource, and now we can use the DataSource.
     EntityContext ctx = Ioc.context().find(OrmService.class).createContext(ds);//Access to EntityContext.
-´´´
+```
 
 You can call the fixTable method to create the necesary tables into the database before you can do any CRUD operation.
 
-´´´java
+```java
         ctx.fixTable(Group.TABLE);
         ctx.fixTable(User.TABLE);
-´´´
+```
 
 This code will create the specified table if it does not exists, if the table alrready exists in the database the framework will attempt to create any column or index that is missing.
 
