@@ -31,7 +31,8 @@ Let's suppose that our application needs to interact with a set of folders in ru
    |   |
    |   |-level2
    |   |-level3
-   |	   
+   |
+   |-file.txt	   
    |_other1
       |_file.properties  
 ```
@@ -45,51 +46,48 @@ Let's suppose that our application needs to interact with a set of folders in ru
 Mounting folders into the **VFS tree** is easy you here is an example:
 
 ```java
-Ioc.context().find(VfsService.class).mountFile("/path/to/virtual/resources", new File("some/physical/resources"));
+    try {
+      VFile file = new VFile("/path/to/virtual/resources");             
+      file.mount(new FileSource(new File("some/physical/resources")));
+    } catch (Exception e) {
+      System.out.println(e.getMessage());
+    }
+
 ```
 
 After this you can access the content of **some/physical/resources** like if it is in the **/path/to/virtual/resources** path.
 
-
 ## Finding files and folders.
-
-If you want to find a folder inside of the VFS tree, then you can make it out of the following way:
-
-```java
-  VFolder f = Ioc.context().find(VfsService.class).findFolder("/path/to/virtual/resources/other/level1"); //finding level1 folder   
-```
-
-This action return **VFolder** object  as a result of the quest. Let's suppose that we want to access the childs folders of any folder, in this case we will examine the folder **"/path/to/virtual/resources/other"**.
-
-First we searched the folder.
-
-```java
-  VFolder f = Ioc.context().find(VfsService.class).findFolder("/path/to/virtual/resources/other"); //finding **other** folder
-
-  List<VFolder> folds = f.listFolders("*1");      //This action return a List of VFolders representing the child folders of this folder, the param represent the regular expression to match the child folders relative path.
-   
-```
-
-In this case return the **level1** folder, we can use anyone regular expression for the quest. 
-  
-Let's suppose that we want to find all of the files of this folder with extension .txt.
-  
-  ```java
-  VFolder f = Ioc.context().find(VfsService.class).findFolder("/path/to/virtual/resources/other/level1"); //finding **level1** folder
-
-  List<VFile> files = f.listFiles("*.txt");      //This action return a List of VFile representing the child files of this folder.
-  ```
-  
-In this case return the **file1.txt** and **file2.txt** file.  We can utilize complex regular expressions in the quests with the methods (**listFolders**, **listFiles**).
-
 
 If you want to find a file inside of the VFS tree, then you can make it out of the following way:
 
 ```java
-  VFile f = Ioc.context().find(VfsService.class).findFile("/path/to/virtual/resources/other/file1.txt");  //finding file1.txt file 
-```
+    try {
+      VFile file = new VFile("/path/to/virtual/resources");             
+      file.mount(new FileSource(new File("some/physical/resources")));
+				  
+	  VFile[] list = file.search(new GlobExpr("/other/file.txt"));  //return array of VFile object, in this case return one element as  result of the quest (**"/path/to/virtual/resources/other/file.txt"**)  
+	  /**
+       *  new GlobExpr(expre)   expre param represent the regular expression that we utilized to do the quest in the path(**"/path/to/virtual/resources"**) 
+      */
+		  
+	  VFile[] list1 = file.search(new GlobExpr("*txt"));            //return array of VFile object, in this case return all files with .txt extension.
+       /**
+        *   list1 contain one element, represent in this case **"/path/to/virtual/resources/file.txt"**
+       */		
 
-This action return **VFile** object  as a result of the quest.
+      VFile[] list2 = file.search(new GlobExpr("/*/*"));   	
+       /**
+        *  list2 contain two elements, they represent in this case **""/path/to/virtual/resources/other/file.txt"** and **""/path/to/virtual/resources/other1/file.properties"**.
+        *  We can do any quest utilizing this regular expression.
+       */		  
+           
+    } catch (Exception e) {
+      System.out.println(e.getMessage());
+    }
+
+     
+```
 
 
 ## Creating folders and files.
@@ -99,10 +97,15 @@ if you want to create a new folder, then you can make it out of the following wa
 ```java
     
 	try {
-     VFolder f = Ioc.context().find(VfsService.class).mkDir("/path/to/virtual/resources/folder");
-        
-    } catch (IOException e) {
-     System.out.println(e.getMessage());
+      VFile file = new VFile("/path/to/virtual/resources");             
+      file.mount(new FileSource(new File("some/physical/resources")));
+	  
+	  VFile file1 = new VFile("/path/to/virtual/resources/newfolder");   //Creating **"/path/to/virtual/resources/newfolder"** folder.
+      file1.mkdir();
+	  
+	  
+    } catch (Exception e) {
+      System.out.println(e.getMessage());
     }
 ```
 
@@ -111,176 +114,104 @@ if you want to create a new file, then you can make it out of the following way:
 ```java
     
 	try {
-     VFile f = Ioc.context().find(VfsService.class).createNewFile("/path/to/virtual/resources/folder/file.txt");
+      VFile file = new VFile("/path/to/virtual/resources");             
+      file.mount(new FileSource(new File("some/physical/resources")));
+		  
+	  VFile file1 = new VFile("/path/to/virtual/resources/newfile.txt");   //Creating **"/path/to/virtual/resources/newfile.txt"** file.
+      file1.createNewFile();
+	  
+	  
+    } catch (Exception e) {
+      System.out.println(e.getMessage());
+    }
+```
+
+
+##Another operations.
+
+```java
+    
+	try {
+      VFile file = new VFile("/path/to/virtual/resources");             
+      file.mount(new FileSource(new File("some/physical/resources")));
+		  
+	  VFile[] list = file.listFiles();              //list all files and folder of **"/path/to/virtual/resources"**
+	  
+	  /**
+	  * In this case return the following folders and files:
+	  *  "/path/to/virtual/resources/other"
+	  *  "/path/to/virtual/resources/file.txt"
+	  *  "/path/to/virtual/resources/other1"
+	  */
+          
+      for (VFile vFile : list) {
+       
+        if(vFile.isDirectory()){                   //return true if VFile object represent a folder   
+          System.out.println("This vFile object represent a folder");  
+        };
+                
+        if(vFile.isFile()){                        //return true if VFile object represent a file
+          System.out.println("This vFile object represent a file");  
+        };
         
-    } catch (IOException e) {
-     System.out.println(e.getMessage());
-    }
-```
-
-##Moving, copying, and deleting files.
-
-if you want to copy a file to another path, then you can make it out of the following way:
-
-```java
-    
-	VFile f = Ioc.context().find(VfsService.class).findFile("/path/to/virtual/resources/folder/file.txt");   //file that we will copy 
-    VFolder fold = Ioc.context().find(VfsService.class).findFolder("/path/to/virtual/resources/other");      //Folder final destination
-            
-    try {
-      f.copyTo(fold);
+      }
     } catch (Exception e) {
-      System.out.println(e.getMessage());  
+      System.out.println(e.getMessage());
     }
 ```
 
-Now we will move a file to another path:
-
-```java
-    
-	VFile f = Ioc.context().find(VfsService.class).findFile("/path/to/virtual/resources/folder/file.txt");     //file that we will move 
-    VFolder fold = Ioc.context().find(VfsService.class).findFolder("/path/to/virtual/resources/other/level1"); //Folder final destination
-            
-    try {
-      f.moveTo(fold);
-    } catch (Exception e) {
-      System.out.println(e.getMessage());  
-    }
-```
-
-Now we will delete a file:
-
-```java
-    
-	VFile f = Ioc.context().find(VfsService.class).findFile("/path/to/virtual/resources/other/level1/file.txt");   //file that we will delete 
-             
-    try {
-      f.delete();
-    } catch (Exception e) {
-      System.out.println(e.getMessage());  
-    }
-```
-
-
-## Reading files into classes.
-
-If you want to read any file inside of the VFS tree, then you can make it out of the following way:
-  
-  
-```java
-
-  try {
-   Properties f = Ioc.context().find(VfsService.class).readFile("/path/to/virtual/resources/other1/file.properties", Properties.class);    // Reading  file.properties. The second parameter is the result class that the files need to be parsed to.
-   System.out.println(f.getProperty("prop1"));                                                                                         //  Return the value of property prop1
-  }catch (IOException e) {
-    System.out.println(e.getMessage()); 
-  } 
-  
-```
 
 ##Reading files with InputStream class.
  
  ```java
 
   try {
-    VFile f = Ioc.context().find(VfsService.class).findFile("/path/to/virtual/resources/other/level1/file1.txt");
-    InputStream input = f.openForRead();
-    DataInputStream data = new DataInputStream(input);
-    System.out.println(data.readLine());        //Print text content of file1.txt                                                                     
-    data.close();
-  }catch(IOException e) {
+    
+	 VFile file = new VFile("/path/to/virtual/resources");             
+     file.mount(new FileSource(new File("some/physical/resources")));
+	 
+	 VFile[] files = file.search(new GlobExpr("/other/file.txt"));
+                              
+     for (VFile vFile : files) {
+        if(vFile.canRead()){             //Return true if you can read this file.
+          InputStream input = Ioc.context().find(VfsService.class).openForRead(vFile.getPath());
+          DataInputStream data = new DataInputStream(input);
+          System.out.println(data.readLine());        //Print text content of file.txt 
+          data.close();
+        }
+                
+     }
+	 
+  }catch(Exception e) {
     System.out.println(e.getMessage()); 
   } 
   
 ```
 
-##Reading **MultiVFile files**.
-
-Let's suppose the following situation.
-
-We want to mount the folder resources and the following folder in the VFS:
-
-```
- resources1
-   |	   
-   |_other1
-      |_file.properties  
-```
-
-Now we want to read the file **file.properties**, as you find this file in several sources **(/resources/other1/file.properties, /resources1/other1/file.properties)** , it is considered that he is a **MultiVfile**.  
-
-Let's see the code:
-
-```java
-
- Ioc.context().find(VfsService.class).mountFile("/path/to/virtual/resources", new File("some/physical/resources"));
- Ioc.context().find(VfsService.class).mountFile("/path/to/virtual/resources", new File("some/physical/resources1"));
-
- try {
-   List<Properties> list = Ioc.context().find(VfsService.class).readAllFiles("/path/to/virtual/resources/other1/file.properties", Properties.class); //Return a list with the readings of all of the files. 
-   
-   /**
-     * Finds the virtual file by the given path. And reads it content to a new
-     * instance of the result class, if the file is a MultiVFile it reads the
-     * content of all the files represented by it.
-    */   
- 
- } catch (IOException e) {
-   System.out.println(e.getMessage());
- }
-  
-```
- 
-
-  
-## Writing object content inside any file. 
-
-If you want to write object content inside any file of the VFS tree, then you make it out of the following way:
-
-```java
-  
-  Properties prop = new Properties();
-  prop.put("prop2", "Value2"); 
-  
-  try {
-   Ioc.context().find(VfsService.class).writeFile("/path/to/virtual/resources/other1/file.properties", prop);    //Writing inside file.properties prop2 property.  
-  }catch(IOException e) {
-    System.out.println(e.getMessage()); 
-  } 
-  
-```
 
 ##Writing files with OutputStream:
 
 ```java
    
    try {
-     VFile f = Ioc.context().find(VfsService.class).findFile("/path/to/virtual/resources/other/level1/file2.txt");
-     OutputStream output = f.openForWrite();
-     DataOutputStream data = new DataOutputStream(output);
-     data.writeChars("Text content of file");                 //Write text content to file2.txt.         
-     data.close();
-    }catch(IOException e) {
+   
+    VFile file = new VFile("/path/to/virtual/resources");             
+    file.mount(new FileSource(new File("some/physical/resources")));
+	 
+    VFile[] files = file.search(new GlobExpr("/other/level1/file1.txt"));  
+     
+	for (VFile vFile : files) {
+       if(vFile.canWrite()){             //Return true if you can write this file.
+         OutputStream output = Ioc.context().find(VfsService.class).openForWrite(vFile.getPath());
+         DataOutputStream data = new DataOutputStream(output);
+         data.writeChars("Text content of file1 ok");                 //Write text content to file1.txt. 
+         data.close();
+        }
+                
+     }
+    }catch(Exception e) {
      System.out.println(e.getMessage()); 
     } 
 	
 ```		
-
-
-## Creating and writing object content at the same time.
-
-```java   
-  Properties prop = new Properties();
-  prop.put("prop3", "Value3"); 
-  
-  try {
-   Ioc.context().find(VfsService.class).createAndWriteNewFile("E:\\virtualresources\\other1\\file1.properties", prop);    //Creating and Writing inside file1.properties at the same time.  
-  }catch(IOException e) {
-   System.out.println(e.getMessage()); 
-  } 
-```
-
-
-
-
 
