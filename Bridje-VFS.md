@@ -13,9 +13,7 @@ Bridje VFS can be used with maven from central repository.
         ....
     </dependencies>
 ```
-This pages explains the basic concepts of **Bridje VFS** if you whant a quickstart guide you can checkout the tutorials.
-
-- [[Tutorial 1|Bridje-VFS-Tut1]] VFS Basics
+This pages explains the basic concepts of **Bridje VFS** 
 
 **Bridje VFS** provides a unified file tree for the framework and your application. Instead of working with physical files directly you can mount folders and class path resources into any path you whant inside the VFS tree and then others components can pull the information from there.
 
@@ -66,7 +64,7 @@ If you want to find a file inside of the VFS tree, then you can make it out of t
       VFile file = new VFile("/path/to/virtual/resources");             
       file.mount(new FileSource(new File("some/physical/resources")));
 				  
-	  VFile[] list = file.search(new GlobExpr("/other/file.txt"));  //return array of VFile object, in this case return one element as  result of the quest (**"/path/to/virtual/resources/other/file.txt"**)  
+	  VFile[] list = file.search(new GlobExpr("**/other1/file.txt"));  //return array of VFile object, in this case return one element as  result of the quest (**"/path/to/virtual/resources/other/file.txt"**)  
 	  /**
        *  new GlobExpr(expre)   expre param represent the regular expression that we utilized to do the quest in the path(**"/path/to/virtual/resources"**) 
       */
