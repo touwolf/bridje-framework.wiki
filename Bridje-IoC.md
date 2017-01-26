@@ -1,12 +1,8 @@
 # Introduction
 
-**Inversion of control**(IoC) is a method of programming in which the execution flow of a program is inverted in relation to the programming traditional methods , in the ones that the interaction expresses itself of imperative form doing calls to procedures or functions. Traditionally the programmer specifies the sequence of decisions and procedures that can take place during the life cycle of an intervening program called to functions. They specify answers desired to events or concrete requests of data , quitting in his place , in the **IoC** that some types of entity or external architecture take to end the control stock that be required in the necessary order and for the set of events that they have that to happen.
+**Inversion of control**(IoC) is a method of programming that happens due to the need to give solution to the problems to try to obtain: the dependence between our components. In **IoC** the interaction is  expressed of imperative form doing calls to procedures or functions. The utilization of interfaces and the frameworks's appearing have yielded popularity to this term. **Bridje IoC** is the Inversion of Control and Dependency Injection API of **Bridje Framework**.
 
-**Dependency injection**(DI) is a pattern used to create instances of objects that other objects rely on without knowing at compile time which class will be used to provide that functionality. **IoC** relies on **DI** because a mechanism is needed in order to activate the components providing the specific functionality.
-The two concepts work together in this way to allow for much more flexible, reusable, and encapsulated code to be written. As such, they are important concepts in designing object-oriented solutions.
-
-In object-oriented programming, there are several basic techniques to implement **IoC**. These are:
-
+In object-oriented programming, there are several basic techniques to implement **IoC**. 
     1. Using a factory pattern
     2. Using a service locator pattern
     3. Using a dependency injection of any given below type:
@@ -14,7 +10,7 @@ In object-oriented programming, there are several basic techniques to implement 
         -a setter injection
         -an interface injection
 		
-**Bridje IoC** is the Inversion of Control and Dependency Injection API of **Bridje Framework**. The same can be used with maven from central repository:
+**Bridje IoC** use a service locator pattern to implement **IoC**. The same can be used with maven from central repository:
 
 ```xml
     <dependencies>
