@@ -2,7 +2,7 @@
 
 **Inversion of control**(IoC) is a method of programming that happens due to the need to give solution to the problems to try to obtain: the dependence between our components. In **IoC** the interaction is  expressed of imperative form doing calls to procedures or functions. The utilization of interfaces and the frameworks's appearing have yielded popularity to this term. **Bridje IoC** is the Inversion of Control and Dependency Injection API of **Bridje Framework**.
 
-In object-oriented programming, there are several basic techniques to implement **IoC**. 
+In object-oriented programming, there are several basic techniques to implement **IoC**: 
     1. Using a factory pattern
     2. Using a service locator pattern
     3. Using a dependency injection of any given below type:
