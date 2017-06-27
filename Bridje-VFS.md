@@ -41,8 +41,8 @@ VFiles can either be folders or files, they even may not exists, so the VFile cl
 The files tree that this API provides is constructed out of real file system, the mount funtionality, that all VFile objects have is the way add file hierarchies to the main tree.
 
 ```java
-      VFile file = new VFile("/path/to/virtual/resources");
-      file.mount(new FileSource(new File("some/physical/resources")));
+    VFile file = new VFile("/path/to/virtual/resources");
+    file.mount(new FileSource(new File("some/physical/resources")));
 ```
 
 The mount method accepts a instances of the VfsSource class witch is the base interface for all file sources. Any one can implemente this interface and pass an instance to it to the mount method. **Bridje VFS** in particular provides two of then, the FileSource and the CpSource. Both of this sources provide access to diferent file systems.
@@ -55,26 +55,25 @@ The mount method accepts a instances of the VfsSource class witch is the base in
 If you want to find a file inside of the VFS tree, then you can make it out of the following way:
 
 ```java
-      VFile file = new VFile("/path/to/virtual/resources");             
-      file.mount(new FileSource(new File("some/physical/resources")));
+    VFile file = new VFile("/path/to/virtual/resources");             
+    file.mount(new FileSource(new File("some/physical/resources")));
 				  
-      //return array of VFile object, in this case return one element as  result of the quest (**"/path/to/virtual/resources/other/file.txt"**)  
-      VFile[] list = file.search(new GlobExpr("**/other1/file.txt"));
-      /**
-       * new GlobExpr(expre)   expre param represent the regular expression that we utilized to do the quest in the path(**"/path/to/virtual/resources"**) 
-      */
+    //return array of VFile object, in this case return one element as  result of the quest (**"/path/to/virtual/resources/other/file.txt"**)  
+    VFile[] list = file.search(new GlobExpr("**/other1/file.txt"));
+    /**
+     * new GlobExpr(expre)   expre param represent the regular expression that we utilized to do the quest in the path(**"/path/to/virtual/resources"**) 
+     */
 
-      //return array of VFile object, in this case return all files with .txt extension.
-      VFile[] list1 = file.search(new GlobExpr("*txt"));
-      /**
-       * list1 contain one element, represent in this case **"/path/to/virtual/resources/file.txt"**
-       */		
-
-      VFile[] list2 = file.search(new GlobExpr("/*/*"));   	
-      /**
-       * list2 contain two elements, they represent in this case **""/path/to/virtual/resources/other/file.txt"** and **""/path/to/virtual/resources/other1/file.properties"**.
-       *  We can do any quest utilizing this regular expression.
-       */     
+    //return array of VFile object, in this case return all files with .txt extension.
+    VFile[] list1 = file.search(new GlobExpr("*txt"));
+    /**
+     * list1 contain one element, represent in this case **"/path/to/virtual/resources/file.txt"**
+     */		
+     VFile[] list2 = file.search(new GlobExpr("/*/*"));   	
+    /**
+     * list2 contain two elements, they represent in this case **""/path/to/virtual/resources/other/file.txt"** and **""/path/to/virtual/resources/other1/file.properties"**.
+     *  We can do any quest utilizing this regular expression.
+     */     
 ```
 
 ## Creating folders and files.
