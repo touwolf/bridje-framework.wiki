@@ -24,7 +24,7 @@ This pages explains the basic concepts of **Bridje VFS**
 Virtual Files **VFile** are the basic entity of the API, The VFile class is similar to the java.io.File class. You can create a VFile just by specifiying the path for it.
 
 ```java
-      VFile file = new VFile("/path/to/virtual/resources");
+    VFile file = new VFile("/path/to/virtual/resources");
 ```
 
 VFiles can either be folders or files, they even may not exists, so the VFile class provides convinient methods to test all this conditions.
@@ -36,7 +36,7 @@ VFiles can either be folders or files, they even may not exists, so the VFile cl
     if(f.isDirectory()) System.out.println("is a directory");
 ```
 
-## Mounting Folders and classpath resources.
+## Mounting folders and classpath resources.
 
 The files tree that this API provides is constructed out of real file system, the mount funtionality, that all VFile objects have is the way add file hierarchies to the main tree.
 
