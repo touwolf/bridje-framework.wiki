@@ -58,12 +58,14 @@ If you want to find a file inside of the VFS tree, then you can make it out of t
       VFile file = new VFile("/path/to/virtual/resources");             
       file.mount(new FileSource(new File("some/physical/resources")));
 				  
-      VFile[] list = file.search(new GlobExpr("**/other1/file.txt"));  //return array of VFile object, in this case return one element as  result of the quest (**"/path/to/virtual/resources/other/file.txt"**)  
+      //return array of VFile object, in this case return one element as  result of the quest (**"/path/to/virtual/resources/other/file.txt"**)  
+      VFile[] list = file.search(new GlobExpr("**/other1/file.txt"));
       /**
        * new GlobExpr(expre)   expre param represent the regular expression that we utilized to do the quest in the path(**"/path/to/virtual/resources"**) 
       */
-		  
-      VFile[] list1 = file.search(new GlobExpr("*txt"));            //return array of VFile object, in this case return all files with .txt extension.
+
+      //return array of VFile object, in this case return all files with .txt extension.
+      VFile[] list1 = file.search(new GlobExpr("*txt"));
       /**
        * list1 contain one element, represent in this case **"/path/to/virtual/resources/file.txt"**
        */		
@@ -77,7 +79,7 @@ If you want to find a file inside of the VFS tree, then you can make it out of t
 
 ## Creating folders and files.
 
-if you want to create a new folder, then you can make it out of the following way:
+If you want to create a new folder, then you can make it out of the following way:
 
 ```java
       VFile file = new VFile("/path/to/virtual/resources");             
@@ -90,71 +92,69 @@ if you want to create a new folder, then you can make it out of the following wa
 if you want to create a new file, then you can make it out of the following way:
 
 ```java
-	  VFile file1 = new VFile("/path/to/virtual/resources/newfile.txt");   //Creating **"/path/to/virtual/resources/newfile.txt"** file.
-      file1.createNewFile();
+    VFile file1 = new VFile("/path/to/virtual/resources/newfile.txt");   //Creating **"/path/to/virtual/resources/newfile.txt"** file.
+    file1.createNewFile();
 ```
-
 
 ##Another operations.
 
 ```java
-          VFile[] list = file.listFiles();              //list all files and folder of **"/path/to/virtual/resources"**
-	  
-	  /**
-	  * In this case return the following folders and files:
-	  *  "/path/to/virtual/resources/other"
-	  *  "/path/to/virtual/resources/file.txt"
-	  *  "/path/to/virtual/resources/other1"
-	  */
-          
-      for (VFile vFile : list) {
-       
-        if(vFile.isDirectory()){                   //return true if VFile object represent a folder   
-          System.out.println("This vFile object represent a folder");  
-        };
-                
-        if(vFile.isFile()){                        //return true if VFile object represent a file
-          System.out.println("This vFile object represent a file");  
-        };
-        
-      }
-```
+    //list all files and folder of **"/path/to/virtual/resources"**
+    VFile[] list = file.listFiles();
+    /**
+     * In this case return the following folders and files:
+     *  "/path/to/virtual/resources/other"
+     *  "/path/to/virtual/resources/file.txt"
+     *  "/path/to/virtual/resources/other1"
+     */
+    for (VFile vFile : list)
+    {
+        //return true if VFile object represent a folder   
+        if(vFile.isDirectory())
+        {
+            System.out.println("This vFile object represent a folder");  
+        }
 
+        //return true if VFile object represent a file
+        if(vFile.isFile())
+        {
+            System.out.println("This vFile object represent a file");  
+        };
+    }
+```
 
 ##Reading files with InputStream class.
  
  ```java
-
-	 VFile[] files = file.search(new GlobExpr("/other/file.txt"));
-                              
-     for (VFile vFile : files) {
-        if(vFile.canRead()){             //Return true if you can read this file.
-          InputStream input = Ioc.context().find(VfsService.class).openForRead(vFile.getPath());
-          DataInputStream data = new DataInputStream(input);
-          System.out.println(data.readLine());        //Print text content of file.txt 
-          data.close();
+    VFile[] files = file.search(new GlobExpr("/other/file.txt"));                         
+    for (VFile vFile : files)
+    {
+        //Return true if you can read this file.
+        if(vFile.canRead())
+        {
+            InputStream input = Ioc.context().find(VfsService.class).openForRead(vFile.getPath());
+            DataInputStream data = new DataInputStream(input);
+            System.out.println(data.readLine());        //Print text content of file.txt 
+            data.close();
         }
-                
-     }
-  
+    }
 ```
-
 
 ##Writing files with OutputStream:
 
 ```java
-   
     VFile[] files = file.search(new GlobExpr("/other/level1/file1.txt"));  
-     
-	for (VFile vFile : files) {
-       if(vFile.canWrite()){             //Return true if you can write this file.
-         OutputStream output = Ioc.context().find(VfsService.class).openForWrite(vFile.getPath());
-         DataOutputStream data = new DataOutputStream(output);
-         data.writeChars("Text content of file1 ok");                 //Write text content to file1.txt. 
-         data.close();
+    for (VFile vFile : files)
+    {
+        //Return true if you can write this file.
+        if(vFile.canWrite())
+        {
+            OutputStream output = Ioc.context().find(VfsService.class).openForWrite(vFile.getPath());
+            DataOutputStream data = new DataOutputStream(output);
+            //Write text content to file1.txt. 
+            data.writeChars("Text content of file1 ok");
+            data.close();
         }
-                
-     }
-	
+    }
 ```		
 
