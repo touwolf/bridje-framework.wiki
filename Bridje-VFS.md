@@ -55,33 +55,25 @@ The mount method accepts a instances of the VfsSource class witch is the base in
 If you want to find a file inside of the VFS tree, then you can make it out of the following way:
 
 ```java
-    try {
       VFile file = new VFile("/path/to/virtual/resources");             
       file.mount(new FileSource(new File("some/physical/resources")));
 				  
-	  VFile[] list = file.search(new GlobExpr("**/other1/file.txt"));  //return array of VFile object, in this case return one element as  result of the quest (**"/path/to/virtual/resources/other/file.txt"**)  
-	  /**
-       *  new GlobExpr(expre)   expre param represent the regular expression that we utilized to do the quest in the path(**"/path/to/virtual/resources"**) 
+      VFile[] list = file.search(new GlobExpr("**/other1/file.txt"));  //return array of VFile object, in this case return one element as  result of the quest (**"/path/to/virtual/resources/other/file.txt"**)  
+      /**
+       * new GlobExpr(expre)   expre param represent the regular expression that we utilized to do the quest in the path(**"/path/to/virtual/resources"**) 
       */
 		  
-	  VFile[] list1 = file.search(new GlobExpr("*txt"));            //return array of VFile object, in this case return all files with .txt extension.
-       /**
-        *   list1 contain one element, represent in this case **"/path/to/virtual/resources/file.txt"**
+      VFile[] list1 = file.search(new GlobExpr("*txt"));            //return array of VFile object, in this case return all files with .txt extension.
+      /**
+       * list1 contain one element, represent in this case **"/path/to/virtual/resources/file.txt"**
        */		
 
       VFile[] list2 = file.search(new GlobExpr("/*/*"));   	
-       /**
-        *  list2 contain two elements, they represent in this case **""/path/to/virtual/resources/other/file.txt"** and **""/path/to/virtual/resources/other1/file.properties"**.
-        *  We can do any quest utilizing this regular expression.
-       */		  
-           
-    } catch (Exception e) {
-      System.out.println(e.getMessage());
-    }
-
-     
+      /**
+       * list2 contain two elements, they represent in this case **""/path/to/virtual/resources/other/file.txt"** and **""/path/to/virtual/resources/other1/file.properties"**.
+       *  We can do any quest utilizing this regular expression.
+       */     
 ```
-
 
 ## Creating folders and files.
 
