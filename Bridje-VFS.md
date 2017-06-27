@@ -89,14 +89,14 @@ If you want to create a new folder, then you can make it out of the following wa
     file1.mkdir();
 ```
 
-if you want to create a new file, then you can make it out of the following way:
+If you want to create a new file, then you can make it out of the following way:
 
 ```java
     VFile file1 = new VFile("/path/to/virtual/resources/newfile.txt");   //Creating **"/path/to/virtual/resources/newfile.txt"** file.
     file1.createNewFile();
 ```
 
-##Another operations.
+## Another operations.
 
 ```java
     //list all files and folder of **"/path/to/virtual/resources"**
@@ -119,11 +119,11 @@ if you want to create a new file, then you can make it out of the following way:
         if(vFile.isFile())
         {
             System.out.println("This vFile object represent a file");  
-        };
+        }
     }
 ```
 
-##Reading files with InputStream class.
+## Reading files with InputStream class.
  
  ```java
     VFile[] files = file.search(new GlobExpr("/other/file.txt"));                         
@@ -140,7 +140,7 @@ if you want to create a new file, then you can make it out of the following way:
     }
 ```
 
-##Writing files with OutputStream:
+## Writing files with OutputStream
 
 ```java
     VFile[] files = file.search(new GlobExpr("/other/level1/file1.txt"));  
@@ -156,5 +156,4 @@ if you want to create a new file, then you can make it out of the following way:
             data.close();
         }
     }
-```		
-
+```
