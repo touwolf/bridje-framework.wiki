@@ -81,11 +81,12 @@ If you want to find a file inside of the VFS tree, then you can make it out of t
 If you want to create a new folder, then you can make it out of the following way:
 
 ```java
-      VFile file = new VFile("/path/to/virtual/resources");             
-      file.mount(new FileSource(new File("some/physical/resources")));
-	  
-	  VFile file1 = new VFile("/path/to/virtual/resources/newfolder");   //Creating **"/path/to/virtual/resources/newfolder"** folder.
-      file1.mkdir();
+    VFile file = new VFile("/path/to/virtual/resources");             
+    file.mount(new FileSource(new File("some/physical/resources")));
+
+    //Creating **"/path/to/virtual/resources/newfolder"** folder.
+    VFile file1 = new VFile("/path/to/virtual/resources/newfolder");
+    file1.mkdir();
 ```
 
 if you want to create a new file, then you can make it out of the following way:
