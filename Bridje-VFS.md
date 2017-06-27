@@ -80,47 +80,25 @@ If you want to find a file inside of the VFS tree, then you can make it out of t
 if you want to create a new folder, then you can make it out of the following way:
 
 ```java
-    
-	try {
       VFile file = new VFile("/path/to/virtual/resources");             
       file.mount(new FileSource(new File("some/physical/resources")));
 	  
 	  VFile file1 = new VFile("/path/to/virtual/resources/newfolder");   //Creating **"/path/to/virtual/resources/newfolder"** folder.
       file1.mkdir();
-	  
-	  
-    } catch (Exception e) {
-      System.out.println(e.getMessage());
-    }
 ```
 
 if you want to create a new file, then you can make it out of the following way:
 
 ```java
-    
-	try {
-      VFile file = new VFile("/path/to/virtual/resources");             
-      file.mount(new FileSource(new File("some/physical/resources")));
-		  
 	  VFile file1 = new VFile("/path/to/virtual/resources/newfile.txt");   //Creating **"/path/to/virtual/resources/newfile.txt"** file.
       file1.createNewFile();
-	  
-	  
-    } catch (Exception e) {
-      System.out.println(e.getMessage());
-    }
 ```
 
 
 ##Another operations.
 
 ```java
-    
-	try {
-      VFile file = new VFile("/path/to/virtual/resources");             
-      file.mount(new FileSource(new File("some/physical/resources")));
-		  
-	  VFile[] list = file.listFiles();              //list all files and folder of **"/path/to/virtual/resources"**
+          VFile[] list = file.listFiles();              //list all files and folder of **"/path/to/virtual/resources"**
 	  
 	  /**
 	  * In this case return the following folders and files:
@@ -140,9 +118,6 @@ if you want to create a new file, then you can make it out of the following way:
         };
         
       }
-    } catch (Exception e) {
-      System.out.println(e.getMessage());
-    }
 ```
 
 
@@ -150,11 +125,6 @@ if you want to create a new file, then you can make it out of the following way:
  
  ```java
 
-  try {
-    
-	 VFile file = new VFile("/path/to/virtual/resources");             
-     file.mount(new FileSource(new File("some/physical/resources")));
-	 
 	 VFile[] files = file.search(new GlobExpr("/other/file.txt"));
                               
      for (VFile vFile : files) {
@@ -166,10 +136,6 @@ if you want to create a new file, then you can make it out of the following way:
         }
                 
      }
-	 
-  }catch(Exception e) {
-    System.out.println(e.getMessage()); 
-  } 
   
 ```
 
@@ -178,11 +144,6 @@ if you want to create a new file, then you can make it out of the following way:
 
 ```java
    
-   try {
-   
-    VFile file = new VFile("/path/to/virtual/resources");             
-    file.mount(new FileSource(new File("some/physical/resources")));
-	 
     VFile[] files = file.search(new GlobExpr("/other/level1/file1.txt"));  
      
 	for (VFile vFile : files) {
@@ -194,9 +155,6 @@ if you want to create a new file, then you can make it out of the following way:
         }
                 
      }
-    }catch(Exception e) {
-     System.out.println(e.getMessage()); 
-    } 
 	
 ```		
 
