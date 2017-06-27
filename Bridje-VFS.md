@@ -30,10 +30,10 @@ Virtual Files **VFile** are the basic entity of the API, The VFile class is simi
 VFiles can either be folders or files, they even may not exists, so the VFile class provides convinient methods to test all this conditions.
 
 ```java
-        VFile f = new VFile("/some/path");
-        if(f.exists()) System.out.println("the file exists");
-        if(f.isFile()) System.out.println("is a file");
-        if(f.isDirectory()) System.out.println("is a directory");
+    VFile f = new VFile("/some/path");
+    if(f.exists()) System.out.println("the file exists");
+    if(f.isFile()) System.out.println("is a file");
+    if(f.isDirectory()) System.out.println("is a directory");
 ```
 
 ## Mounting Folders and classpath resources.
