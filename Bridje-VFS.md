@@ -17,43 +17,38 @@ This pages explains the basic concepts of **Bridje VFS**
 
 **Bridje VFS** provides a unified file tree for the framework and your application. Instead of working with physical files directly you can mount folders and class path resources into any path you whant inside the VFS tree and then others components can pull the information from there.
 
-Let's suppose that our application needs to interact with a set of folders in run time. We will make use of **Bridje VFS** to create a tree united of the file that you contain these folders. We are going to suppose that our folder of resources is the following:
+**Bridje VFS** is **NOT a full file system implementation**, nor is it intention to be, this API provides merly the tools to access a unified files tree that is assamble from real file system. In other words **Bridje VFS** is just a layer for several sources to converge into one big files and folders hierarchy. The main goal of this API is the convinient access and the flexibility of such virtual tree of files and folders.
 
-```
- resources
-   |_other
-   |   |_level1 
-   |   |   |_file1.txt
-   |   |   |-file2.txt 
-   |   |_file.txt
-   |   |
-   |   |-level2
-   |   |-level3
-   |
-   |-file.txt	   
-   |_other1
-      |_file.properties  
-```
+## VFiles
 
- 
- We will make out all of the operations of **Bridje VFS** with this tree.
-	  
-   
-## Mounting Folders and classpath resources.
-
-Mounting folders into the **VFS tree** is easy you here is an example:
+Virtual Files **VFile** are the basic entity of the API, The VFile class is similar to the java.io.File class. You can create a VFile just by specifiying the path for it.
 
 ```java
-    try {
-      VFile file = new VFile("/path/to/virtual/resources");             
-      file.mount(new FileSource(new File("some/physical/resources")));
-    } catch (Exception e) {
-      System.out.println(e.getMessage());
-    }
-
+      VFile file = new VFile("/path/to/virtual/resources");
 ```
 
-After this you can access the content of **some/physical/resources** like if it is in the **/path/to/virtual/resources** path.
+VFiles can either be folders or files, they even may not exists, so the VFile class provides convinient methods to test all this conditions.
+
+```java
+        VFile f = new VFile("/some/path");
+        if(f.exists()) System.out.println("the file exists");
+        if(f.isFile()) System.out.println("is a file");
+        if(f.isDirectory()) System.out.println("is a directory");
+```
+
+## Mounting Folders and classpath resources.
+
+The files tree that this API provides is constructed out of real file system, the mount funtionality, that all VFile objects have is the way add file hierarchies to the main tree.
+
+```java
+      VFile file = new VFile("/path/to/virtual/resources");
+      file.mount(new FileSource(new File("some/physical/resources")));
+```
+
+The mount method accepts a instances of the VfsSource class witch is the base interface for all file sources. Any one can implemente this interface and pass an instance to it to the mount method. **Bridje VFS** in particular provides two of then, the FileSource and the CpSource. Both of this sources provide access to diferent file systems.
+
+ * FileSource is used to mount standard java.io.File instances into the hierarchy.
+ * CpSource is used to mount classpath base resources into the hierarchy. This is resources that exists withing the classpath of the application, and can be access with a ClassLoader, as java standards dictate.
 
 ## Finding files and folders.
 
