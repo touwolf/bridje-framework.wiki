@@ -50,6 +50,30 @@ The mount method accepts a instances of the VfsSource class witch is the base in
  * FileSource is used to mount standard java.io.File instances into the hierarchy.
  * CpSource is used to mount classpath base resources into the hierarchy. This is resources that exists withing the classpath of the application, and can be access with a ClassLoader, as java standards dictate.
 
+The API allows you to mount several sources into the same folder.
+
+```java
+    VFile file = new VFile("/path/to/virtual/resources");
+    file.mount(new FileSource(new File("some/physical/resources1")));
+    file.mount(new FileSource(new File("some/physical/resources2")));
+```
+
+The two sources will be combined and will act like if they where one. If the both of then have the same file in the same location the last mounted source will have the priority.
+
+## Listing files and folders.
+
+If a VFile points to a directory his children can be listed like this.
+
+```java
+    VFile file = new VFile("/path/to/a/directory");
+    //The list method will return the names of the children.
+    String[] names = file.list();
+    //The listFiles method will return the actual VFile objects for the children.
+    VFile[] files = file.list();
+```
+
+If the VFile points to a file instead of a directory this methods will return null.
+
 ## Finding files and folders.
 
 If you want to find a file inside of the VFS tree, then you can make it out of the following way:
