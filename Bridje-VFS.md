@@ -72,7 +72,9 @@ If a VFile points to a directory it`s children can be listed like this.
     VFile[] files = file.list();
 ```
 
-If the VFile points to a file instead of a directory this methods will return null.
+If the VFile points to a file instead of a directory this methods will return null. 
+
+Listing a directory that is a child or is it self the result of multiple mounted sources will result in the combination of the listing for the multiple sources. This allows the user sees the multiple sources like if they where one.
 
 ## Finding files and folders.
 
