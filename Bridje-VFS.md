@@ -62,7 +62,7 @@ The two sources will be combined and will act like if they where one. If the bot
 
 ## Listing files and folders.
 
-If a VFile points to a directory his children can be listed like this.
+If a VFile points to a directory it`s children can be listed like this.
 
 ```java
     VFile file = new VFile("/path/to/a/directory");
