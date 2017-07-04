@@ -15,8 +15,7 @@
 ```
 # Entitys
 
-**Bridje ORM** use entitys as the mapping concepts of database tables in your code. Entitys has fields that can be mapped to
-table columns, and relations for mapping foreign keys. 
+**Bridje ORM** use entitys as the mapping concepts of database tables in your code. Entitys has fields that can be mapped to table columns, and relations for mapping foreign keys. 
 
 Let's suppose that we have two related tables **(users, groups)**, an user belongs to a group and the groups can have many users. We have to create two entities **(Group, User)**, Then let's look at the code:
 
@@ -42,9 +41,8 @@ public class Group
 
     @Field                                              //Each field is an private attribute of the Group class.
     private String name;
-	
-	
-	public Group(Long id, String name)                  //Object Constructor
+
+    public Group(Long id, String name)                  //Object Constructor
     {
         this.id = id;
         this.name = name;
@@ -69,8 +67,6 @@ public class Group
     {
         this.name = name;
     }
-    
-   
 }
 ```
 
@@ -128,7 +124,7 @@ public class User
     
     @DbObject("group")                                       //Identifying the field that represents the relation with the User entity.
     public static TableRelationColumn<User, Group> GROUP;     
-	
+
     @Key
     @Field
     private Long id;
@@ -174,23 +170,19 @@ public class User
     
     @Field(column = "id_group")      //The relation is with the entity Group, the foreign key is **id_group**.
     private Group group;             
-    
-	/*
-	 *Constructor
- 	 *set and get methods for every field or attribute
-	*/
-    
+
+    /*
+     *Constructor
+     *set and get methods for every field or attribute
+     */
 }
 ```
-
-
 
 # EntityContext and CRUD Operations
 
 In order to create, read, update and delete entitys you must have access to an EntityContext, An EntityContext can be created like this using the JDBCService from Bridje JDBC.
 
 ```java
-
     JdbcService jdbc = Ioc.context().find(JdbcService.class);                  //Get the JdbcService instance.
     DataSourceConfig config = new DataSourceConfig();                          //Create a new DataSource configuration object.
     config.setDriver("org.h2.Driver");                                         //Set the JDBC driver for the connection (ex: com.mysql.jdbc.Driver for MySQL server).
@@ -204,59 +196,54 @@ In order to create, read, update and delete entitys you must have access to an E
 You can call the fixTable method to create the necesary tables into the database before you can do any CRUD operation.
 
 ```java
-        ctx.fixTable(Group.TABLE);
-        ctx.fixTable(User.TABLE);
+    ctx.fixTable(Group.TABLE);
+    ctx.fixTable(User.TABLE);
 ```
 
 This code will create the specified table if it does not exists, if the table alrready exists in the database the framework will attempt to create any column or index that is missing.
 
-#Inserting and updating an entity.
+# Inserting and updating an entity.
 
 In order to insert an entity you must call the insert method:
 
 ```java
-        Group group = new Group(2, "admin");
-        ctx.insert(group);
+    Group group = new Group(2, "admin");
+    ctx.insert(group);
 ```
 
 Updating an entity:
 
 ```java
-        Group group = ctx.find(Group.TABLE, 2);
-        group.setName("especial admins");
-        ctx.update(group);                      //or ctx.update(group, group.getId()); 
-        
+    Group group = ctx.find(Group.TABLE, 2);
+    group.setName("especial admins");
+    ctx.update(group);                      //or ctx.update(group, group.getId());
 ```
 
-#Deleting an entity.
+# Deleting an entity.
 
 ```java
-        Group group = ctx.find(Group.TABLE, 2);
-        ctx.delete(group);
-        
+    Group group = ctx.find(Group.TABLE, 2);
+    ctx.delete(group);
 ```
 
-#Inserting relations.
+# Inserting relations.
 
 ```java
     User user = new User();
     user.setId(Long.MIN_VALUE);
     user.setName("admin");                   //We can save the rest of the attributes.
-	
-	/*
-	*  Others set methods (for example: user.setBirthday(new Date(1983, 12, 4)), user.setEnable(1), .......)
-	*/
-  
+
+   /*
+    *  Others set methods (for example: user.setBirthday(new Date(1983, 12, 4)), user.setEnable(1), .......)
+    */
     Group group = ctx.find(Group.TABLE, 2);
     user.setGroup(group);                   //saving relation. 
     ctx.insert(user);                       //Creating the firt user.
-        
 ```
 
 Another way to insert relations:
 
 ```java
-
     User user = new User();
     user.setId(Long.MIN_VALUE);
     user.setName("admin");
@@ -266,11 +253,7 @@ Another way to insert relations:
 	
     user.setGroup(group);                       //Insert relation
     ctx.insert(user);
-	
 ```	
-	
-
-
 
 # Querys
 
@@ -286,8 +269,6 @@ List<User> users =ctx.query(User.TABLE).fetchAll();                //return List
 List<String> usersname =ctx.query(User.TABLE).fetchAll(User.NAME); //return List of String with the values of the name column.   
 
 List<User> users =ctx.query(User.TABLE).fetchAll(User.TABLE);      //return List of User entity.
-
-
 ```
 
 **Sorted query:**
@@ -301,7 +282,6 @@ List<User> users =ctx.query(User.TABLE).orderBy(User.AGE.desc()).fetchAll();    
 
 
 ```
-
 
 **Filtered query:**
 
