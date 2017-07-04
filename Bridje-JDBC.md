@@ -46,14 +46,26 @@ class MyCompo
 One way to get a data source is by hard-coding the JDBC connection configuration into the code and use the createDataSource method like this:
 
 ```java
-                                                                    
-    JdbcService jdbc = Ioc.context().find(JdbcService.class); //Get the JdbcService instance.
-    DataSourceConfig config = new DataSourceConfig();         //Create a new DataSource configuration object.
-    config.setDriver("org.h2.Driver");                        //Set the JDBC driver for the connection (ex: com.mysql.jdbc.Driver for MySQL server).
-    config.setUrl("jdbc:h2:./target/h2testdb");               //Set the JDBC url connection string (ex: jdbc:mysql://localhost:3306/database).
-    config.setUser("sa");                                     //Set a valid database user with the required privileges on the target database.
-    config.setPassword("");                                   //Set the password.
-    DataSource ds = jdbc.createDataSource(config);            //Create the DataSource, and now we can use the DataSource.
+    //Get the JdbcService instance.       
+    JdbcService jdbc = Ioc.context().find(JdbcService.class);
+    //Create a new DataSource configuration object.
+    DataSourceConfig config = new DataSourceConfig();
+    //Set the JDBC driver for the connection (ex: com.mysql.jdbc.Driver for MySQL server).
+    config.setDriver("org.h2.Driver");
+    //Set the JDBC url connection string (ex: jdbc:mysql://localhost:3306/database).
+    config.setUrl("jdbc:h2:./target/h2testdb");
+    //Set a valid database user with the required privileges on the target database.
+    config.setUser("sa");
+    //Set the password.
+    config.setPassword("");
+    //Sets the maximun numer of configurations allowed in the datasource.
+    config.setMaxConnections(8);
+    //The minimun amount of seconds a connection can be unused before it is released.
+    config.setIdleTime(600);
+    //The number of connections to keep in the datasource even if they are iddle.
+    config.setMinConnections(3);
+    //Create the DataSource, and now we can use the DataSource.
+    DataSource ds = jdbc.createDataSource(config);
  ```
 
 # Configuring and retrieving Data Sources
@@ -72,6 +84,9 @@ Another way to get a DataSource is to delegate the configuration to the user and
             <jdbc:url>jdbc:h2:./target/dbtest</jdbc:url>
             <jdbc:username>sa</jdbc:username>
             <jdbc:password></jdbc:password>
+            <jdbc:maxConnections>8</jdbc:maxConnections>
+            <jdbc:idleTime>600</jdbc:idleTime>
+            <jdbc:minConnections>3</jdbc:minConnections>
         <jdbc:datasource>
     </jdbc:datasources>
 </jdbc:jdbc>
@@ -100,17 +115,20 @@ The closeDataSource Method will close the given DataSource, it must be a DataSou
 ```java
     JdbcService jdbc = Ioc.context().find(JdbcService.class);
     DataSource ds = jdbc.createDataSource(config);             
-    jdbc.closeDataSource(ds);                               //Close the DataSource.
+    //Close the DataSource.
+    jdbc.closeDataSource(ds);
 ```
 
-The closeAllDataSource is meant to be used as a final release procedure for all the DataSources that the JdbcService is managing internally. Use this method only if you have no further intentions of interact with the DataSources.
+The closeAllDataSource is meant to be used as a final release procedure for all the DataSources that the JdbcService is managing internally. Use this method only if you have no further intentions of interact with the DataSources. 
 
 ```java
     JdbcService jdbc = Ioc.context().find(JdbcService.class);
     DataSource ds1 = jdbc.getDataSource("DS1");
     DataSource ds1 = jdbc.getDataSource("DS2");
     ....
-    jdbc.closeAllDataSource();                             //Close all DataSource.
+    //Close all DataSource.
+    jdbc.closeAllDataSource();
     ....
 ```
 
+After the use of closeDataSource or closeAllDataSource the closed DataSource will no longer work, any attempt to interact with this datasources or its connections will result in a SQLException.
