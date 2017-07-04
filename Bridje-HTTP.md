@@ -16,7 +16,7 @@ Bridje HTTP is a small lightweight http server based on netty.
 
 ## Bridlets
 
-**Bridje HTTP** will take care of the **HTTP protocol*** but your application must handle the requests. The request are handled by a group of **Bridje-IoC Components** that implements the HttpBridlets interface. They receive an HttpServerContext object with holds the data for the current request and returns a boolean value indicating when ever the request was handled or not.
+**Bridje HTTP** will take care of the **HTTP protocol** but your application must handle the requests. The request are handled by a group of **Bridje-IoC Components** that implements the HttpBridlets interface. They receive an HttpServerContext object with holds the data for the current request and returns a boolean value indicating when ever the request was handled or not.
 
 ```java
 @Component
