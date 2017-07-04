@@ -135,7 +135,7 @@ The closeDataSource Method will close the given DataSource, it must be a DataSou
     jdbc.closeDataSource(ds);
 ```
 
-The closeAllDataSource is meant to be used as a final release procedure for all the DataSources that the JdbcService is managing internally. Use this method only if you have no further intentions of interact with the DataSources. 
+The closeAllDataSource is meant to be used as a final release procedure for all the DataSources that the JdbcService is managing internally. Use this method only if you have no further intentions of interacting with the DataSources. 
 
 ```java
     JdbcService jdbc = Ioc.context().find(JdbcService.class);
