@@ -76,110 +76,48 @@ If the VFile points to a file instead of a directory this methods will return nu
 
 Listing a directory that is a child or is it self the result of multiple mounted sources will result in the combination of the listing for the multiple sources. This allows the user sees the multiple sources like if they where one.
 
-## Finding files and folders.
+## File search
 
-If you want to find a file inside of the VFS tree, then you can make it out of the following way:
+Files can be found using [[glob][https://en.wikipedia.org/wiki/Glob_(programming)]] expressions, the search method allows this.
 
 ```java
-    VFile file = new VFile("/path/to/virtual/resources");             
-    file.mount(new FileSource(new File("some/physical/resources")));
-				  
-    //return array of VFile object, in this case return one element as  result of the quest (**"/path/to/virtual/resources/other/file.txt"**)  
-    VFile[] list = file.search(new GlobExpr("**/other1/file.txt"));
-    /**
-     * new GlobExpr(expre)   expre param represent the regular expression that we utilized to do the quest in the path(**"/path/to/virtual/resources"**) 
-     */
-
-    //return array of VFile object, in this case return all files with .txt extension.
-    VFile[] list1 = file.search(new GlobExpr("*txt"));
-    /**
-     * list1 contain one element, represent in this case **"/path/to/virtual/resources/file.txt"**
-     */		
-     VFile[] list2 = file.search(new GlobExpr("/*/*"));   	
-    /**
-     * list2 contain two elements, they represent in this case **""/path/to/virtual/resources/other/file.txt"** and **""/path/to/virtual/resources/other1/file.properties"**.
-     *  We can do any quest utilizing this regular expression.
-     */     
+    VFile videos = new VFile("/path/to/videos/folder");
+    VFile[] files = videos.search(new GlobExpr("**.mp4"));
 ```
 
 ## Creating folders and files.
 
-If you want to create a new folder, then you can make it out of the following way:
+Files and folders can be created using the mkdir and createNewFile methods, This methods will create the folder or the file for the given path, if the source of the virtual path allows it to be.
 
 ```java
-    VFile file = new VFile("/path/to/virtual/resources");             
-    file.mount(new FileSource(new File("some/physical/resources")));
-
-    //Creating **"/path/to/virtual/resources/newfolder"** folder.
-    VFile file1 = new VFile("/path/to/virtual/resources/newfolder");
-    file1.mkdir();
+    VFile newFolder = new VFile("/path/to/virtual/resources/newfolder");
+    boolean folderWasCreated = newFolder.mkdir();
+    VFile myFile = new VFile("/path/to/virtual/resources/newfolder/myFile.txt");
+    boolean fileWasCreated = myFile.createNewFile();
 ```
 
-If you want to create a new file, then you can make it out of the following way:
+The folder or the file won be created if the source of the virtual file does not allow it and this methods will return false in that case, for example the CpSource source is read only and does not allow files or folders to be created, On the other hand the FileSource is read-write source and will allow both to create files and folder, unless the underliying file system on with the source is base forbides this.
 
-```java
-    VFile file1 = new VFile("/path/to/virtual/resources/newfile.txt");   //Creating **"/path/to/virtual/resources/newfile.txt"** file.
-    file1.createNewFile();
-```
+## Reading and Writing VFiles
 
-## Another operations.
-
-```java
-    //list all files and folder of **"/path/to/virtual/resources"**
-    VFile[] list = file.listFiles();
-    /**
-     * In this case return the following folders and files:
-     *  "/path/to/virtual/resources/other"
-     *  "/path/to/virtual/resources/file.txt"
-     *  "/path/to/virtual/resources/other1"
-     */
-    for (VFile vFile : list)
-    {
-        //return true if VFile object represent a folder   
-        if(vFile.isDirectory())
-        {
-            System.out.println("This vFile object represent a folder");  
-        }
-
-        //return true if VFile object represent a file
-        if(vFile.isFile())
-        {
-            System.out.println("This vFile object represent a file");  
-        }
-    }
-```
-
-## Reading files with InputStream class.
+The VFileInputStream and VFileOutputStream allows VFiles to be read or write. They are the equivalents to FileInputStream and FileOutputStream for the java.io.File class.
  
- ```java
-    VFile[] files = file.search(new GlobExpr("/other/file.txt"));                         
-    for (VFile vFile : files)
+```java
+    if(vFile.canRead())
     {
-        //Return true if you can read this file.
-        if(vFile.canRead())
+        VFile file = new VFile("/path/to/virtual/file.txt");
+        try(InputStream input = new VFileInputStream(file))
         {
-            InputStream input = Ioc.context().find(VfsService.class).openForRead(vFile.getPath());
-            DataInputStream data = new DataInputStream(input);
-            System.out.println(data.readLine());        //Print text content of file.txt 
-            data.close();
+           //read input.
         }
     }
-```
 
-## Writing files with OutputStream
-
-```java
-    VFile[] files = file.search(new GlobExpr("/other/level1/file1.txt"));  
-    for (VFile vFile : files)
+    if(vFile.canWrite())
     {
-        //Return true if you can write this file.
-        if(vFile.canWrite())
+        VFile file = new VFile("/path/to/virtual/file.txt");
+        try(OutputStream output = new VFileOutputStream(file))
         {
-            OutputStream output = Ioc.context().find(VfsService.class).openForWrite(vFile.getPath());
-            DataOutputStream data = new DataOutputStream(output);
-            //Write text content to file1.txt. 
-            data.writeChars("Text content of file1 ok");
-            data.close();
+            //write output.
         }
     }
 ```
