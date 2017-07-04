@@ -103,6 +103,7 @@ This configuration must be put into a file named _jdbc.xml_ into a the **etc** v
 
 ```java
 //Mounting the configuration folder to /etc
+//We assume that "path/to/my/config/folder" will contain the jdbc.xml file.
 new VFile("/etc").mount(new FileSource("path/to/my/config/folder"));
 ```
 
