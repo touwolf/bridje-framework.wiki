@@ -98,6 +98,17 @@ Files and folders can be created using the mkdir and createNewFile methods, This
 
 The folder or the file won be created if the source of the virtual file does not allow it and this methods will return false in that case, for example the CpSource source is read only and does not allow files or folders to be created, On the other hand the FileSource is read-write source and will allow both to create files and folder, unless the underliying file system on with the source is base forbides this.
 
+## Deleting folders and files.
+
+The delete method allows to do just this, the method is subscribe to the same rules of the createNewFile and mkdir methods. If the underliying source allows to delete the file or the folder it will do so, if not it will return false.
+
+```java
+    VFile myFile = new VFile("/path/to/virtual/resources/newfolder/myFile.txt");
+    boolean fileWasDelete = myFile.delete();
+    VFile newFolder = new VFile("/path/to/virtual/resources/newfolder");
+    boolean folderWasDelete = newFolder.delete();
+```
+
 ## Reading and Writing VFiles
 
 The VFileInputStream and VFileOutputStream allows VFiles to be read or write. They are the equivalents to FileInputStream and FileOutputStream for the java.io.File class.
@@ -108,7 +119,7 @@ The VFileInputStream and VFileOutputStream allows VFiles to be read or write. Th
         VFile file = new VFile("/path/to/virtual/file.txt");
         try(InputStream input = new VFileInputStream(file))
         {
-           //read input.
+            //read input.
         }
     }
 
