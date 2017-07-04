@@ -110,7 +110,7 @@ Notice that the JDBC API will load its configuration from the virtual **/etc/jdb
 
 # Retrieving configured DataSources.
 
-At run-time you can retrieve the configured DataSource object by using the getDataSource method from JdbcService:
+At run-time you can retrieve the configured DataSource object by using the getDataSource method from JdbcService.
 
 ```java
     //Get the JdbcService instance.
@@ -118,6 +118,8 @@ At run-time you can retrieve the configured DataSource object by using the getDa
     //Get the DataSource instance by the name, and now we can use the DataSource.
     DataSource ds = jdbc.getDataSource("H2TestDataSource");
 ```
+
+Notice that the name of the DataSource must be provided, if the DataSource was configured with the __jdbc.xml__ file, it will be returned by this method, if the DataSource was not configured or the API cannot load the __jdbc.xml__ file this method will return null.
 
 # Closing DataSources
 
