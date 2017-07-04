@@ -68,9 +68,9 @@ One way to get a data source is by hard-coding the JDBC connection configuration
     DataSource ds = jdbc.createDataSource(config);
  ```
 
-# Configuring and retrieving Data Sources
+# Configuring Data Sources
 
-Another way to get a DataSource is to delegate the configuration to the user and write the code to retrieve the instance at run-time. The JdbcService use the **Bridje VFS** API to discover the configuration for the given DataSource. The configuration looks like this:
+Another way to get a DataSource is to delegate the configuration to the user and write the code to retrieve the instance at run-time. The JdbcService use the [Bridge VFS](https://github.com/bridje/bridje-framework/wiki/Bridje-VFS) API to discover the configuration for the given DataSource. The configuration looks as follows.
 
 ```xml
 <jdbc:jdbc
@@ -92,23 +92,29 @@ Another way to get a DataSource is to delegate the configuration to the user and
 </jdbc:jdbc>
 ```
 
-This configuration must be put into a file named _jdbc.xml_ into a the **etc** virtual folder, you can do this at runtime like this:
+This configuration must be put into a file named _jdbc.xml_ into a the **etc** virtual folder, you can do this at runtime by mounting a valid source into the /etc virtual file with the **Bridje-VFS** API.
 
 ```java
-Ioc.context().find(VfsService.class).mountFile("/etc", new File("path/to/my/config/folder"));
+//Mounting the configuration folder to /etc
+new VFile("/etc").mount(new FileSource("path/to/my/config/folder"));
 ```
+
+Notice that the JDBC API will load its configuration from the virtual **/etc/jdbc.xml** file, You must ensure that the file exist or none DataSource will be available by default.
+
+# Retrieving configured DataSources.
 
 At run-time you can retrieve the configured DataSource object by using the getDataSource method from JdbcService:
 
 ```java
-    
-    JdbcService jdbc = Ioc.context().find(JdbcService.class); //Get the JdbcService instance.
-    DataSource ds = jdbc.getDataSource("H2TestDataSource");   //Get the DataSource instance by the name, and now we can use the DataSource.
-    
+    //Get the JdbcService instance.
+    JdbcService jdbc = Ioc.context().find(JdbcService.class);
+    //Get the DataSource instance by the name, and now we can use the DataSource.
+    DataSource ds = jdbc.getDataSource("H2TestDataSource");
 ```
 
 # Closing DataSources
-Normally you won't have to release the DataSources, since provably you'll want to keep them alive as long as your application is running, but in case you need to do it manually, you can use the closeDataSource and closeAllDataSource methods from the JdbcInterface.
+
+Normally you won't have to release the DataSource, since probably you'll want to keep them alive as long as your application is running, but in case you need to do it manually, you can use the closeDataSource and closeAllDataSource methods from the JdbcService.
 
 The closeDataSource Method will close the given DataSource, it must be a DataSource created with the createDataSource method or otherwise it will fail, throwing an invalid argument exception. The DataSource must not be already closed.
 
