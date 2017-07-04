@@ -107,7 +107,7 @@ This configuration must be put into a file named _jdbc.xml_ into a the **etc** v
 new VFile("/etc").mount(new FileSource("path/to/my/config/folder"));
 ```
 
-Notice that the JDBC API will load its configuration from the virtual **/etc/jdbc.xml** file, You must ensure that the file exist or none DataSource will be available by default.
+Notice that the JDBC API will load its configuration from the virtual **/etc/jdbc.xml** virtual file. You must ensure that the file exist or none DataSource will be available by default.
 
 # Retrieving configured DataSources.
 
