@@ -80,12 +80,19 @@ Another way to get a DataSource is to delegate the configuration to the user and
     <jdbc:datasources>
         <jdbc:datasource>
             <jdbc:name>H2TestDataSource</jdbc:name>
+            <!-- Set the JDBC driver for the connection (ex: com.mysql.jdbc.Driver for MySQL server). -->
             <jdbc:driver>org.h2.Driver</jdbc:driver>
+            <!-- Set the JDBC url connection string (ex: jdbc:mysql://localhost:3306/database). -->
             <jdbc:url>jdbc:h2:./target/dbtest</jdbc:url>
+            <!-- Set a valid database user with the required privileges on the target database. -->
             <jdbc:username>sa</jdbc:username>
+            <!-- Set the password. -->
             <jdbc:password></jdbc:password>
+            <!-- Sets the maximun numer of configurations allowed in the datasource. -->
             <jdbc:maxConnections>8</jdbc:maxConnections>
+            <!-- The minimun amount of seconds a connection can be unused before it is released. -->
             <jdbc:idleTime>600</jdbc:idleTime>
+            <!-- The number of connections to keep in the datasource even if they are iddle. -->
             <jdbc:minConnections>3</jdbc:minConnections>
         <jdbc:datasource>
     </jdbc:datasources>
