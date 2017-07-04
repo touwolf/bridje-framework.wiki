@@ -14,19 +14,19 @@ Bridje HTTP is a small lightweight http server based on netty.
     </dependencies>
 ```
 
-## Handlers
+## Bridlets
 
-**Bridje HTTP** will take care of the http protocol but your application must handle the requests. The request are handled by a group of bridje-ioc Components that they implements the HttServerHandler interface. They receive an HttpServerContext object with holds the data for the current request and returns a boolean value indicating when ever the request was handled or not.
+**Bridje HTTP** will take care of the **HTTP protocol*** but your application must handle the requests. The request are handled by a group of **Bridje-IoC Components** that implements the HttpBridlets interface. They receive an HttpServerContext object with holds the data for the current request and returns a boolean value indicating when ever the request was handled or not.
 
 ```java
 @Component
 @Priority(1)
-class HelloHandler implements HttpServerHandler
+class HelloHandler implements HttpBridlet
 {
     @Override
     public boolean handle(HttpServerContext context) throws IOException
     {
-        HttpServerResponse resp = context.get(HttpServerResponse.class);
+        HttpServerResponse resp = context.getResponse();
         resp.setStatusCode(200);
         try (OutputStreamWriter writer = new OutputStreamWriter(resp.getOutputStream()))
         {
@@ -38,18 +38,18 @@ class HelloHandler implements HttpServerHandler
 }
 ```
 
-The previous example show how you can create a handler for your application, the handle method will be called by bridje http every time an http request hits the server, the handler will be instantiated only once and this object will handle all the request so you must take care of the multi-thread environment in with it will run.
+The previous example shows how you can create a bridlet for your application, the handle method will be called by **Bridje HTTP** every time a new HTTP request hits the server. The bridlet will be instantiated only once and this object will handle all the request so you must take care of the multi-thread environment in wich it will run.
 
-## Handler Chain
-Handler can be chained together using bridje ioc @InjectNext annotation like this:
+## Bridlet Chain
+Bridlets can be chained together using Bridje-IoC @InjectNext annotation.
 
 ```java
 @Component
 @Priority(1)
-class Handler1 implements HttpServerHandler
+class MyBridlet1 implements HttpBridlet
 {
     @InjectNext
-    private HttpServerHandler nextHandler;
+    private HttpBridlet nextHandler;
 
     @Override
     public boolean handle(HttpServerContext context) throws IOException
@@ -60,7 +60,7 @@ class Handler1 implements HttpServerHandler
         }
         else
         {
-            // no next handler found, the request must be handled by this object or it must return false.
+            // no next bridlet found, the request must be handled by this object or it must return false.
         }
         return true;            
     }
@@ -68,13 +68,13 @@ class Handler1 implements HttpServerHandler
 
 @Component
 @Priority(2)
-class Handler2 implements HttpServerHandler
+class MyBridlet2 implements HttpBridlet
 {
     @Override
     public boolean handle(HttpServerContext context) throws IOException
     {
         //output some results
-        HttpServerResponse resp = context.get(HttpServerResponse.class);
+        HttpServerResponse resp = context.getResponse();
         resp.setStatusCode(200);
         try (OutputStreamWriter writer = new OutputStreamWriter(resp.getOutputStream()))
         {
@@ -86,29 +86,29 @@ class Handler2 implements HttpServerHandler
 }
 ```
 
-In this example Handler1 has a priority of 1 and Handler2 has priority of 2 so what this means is that brije ioc 
-will inject Handler1 in the internal RootHandler component provided by bridje http, and Handler2 will be injected into Handler1, so all the requests passed to this application will take this route.
+In this example MyBridlet1 has a priority of 1 and MyBridlet2 has priority of 2 so what this means is that **Brije IoC**
+will inject MyBridlet1 in the internal RootBridlet component provided by **Bridje HTTP**, and MyBridlet2 will be injected into MyBridlet1, so all the requests passed to this application will take this route.
 
 HTTP Request: RootHandler (Priority 0) -> Handler1  (Priority 1) -> Handler2  (Priority 2)
 
-You can add as many handlers as you wish, but take care of the @Priority annotation, the value you put in it will decide the order in witch the handlers will be chained. To avoid two handlers having the same priority, witch can cause that one of then is no injected, we advise you put numbers more separated 10, 20, 30. The priority value must be greater than 0 and can be up to Integer.MAX_VALUE.
+You can add as many bridlets as you wish, but take care of the @Priority annotation, the value you put in it will decide the order in witch the bridlets will be chained. To avoid two bridlets having the same priority, witch can cause that one of then is no injected, we advise you put numbers more separated 10, 20, 30. The priority value must be greater than 0 and can be up to Integer.MAX_VALUE.
 
 ## HttpServerContext 
 
-All handlers receive a HttpServerContext object, This object holds all the data for the current request, the HttpServerContext  object is created for each request. The framework will provide two objects that you can use to control the request, those are HttpServerRequest and HttpServerResponse. You can obtain this objects from the context like this:
+All bridlets receive a HttpServerContext object, This object holds all the data for the current request, the HttpServerContext object is created for each request. The framework will provide two objects that you can use to control the request, the HttpServerRequest and HttpServerResponse. You can obtain this objects from the context like this:
 
 ```java
     public boolean handle(HttpServerContext context) throws IOException
     {
-        HttpServerRequest resp = context.get(HttpServerRequest.class);
-        HttpServerResponse resp = context.get(HttpServerResponse.class);
+        HttpServerRequest resp = context.getRequest();
+        HttpServerResponse resp = context.getResponse();
     }
 ```
 
- * HttpServerRequest holds the request headers and body and provides useful methods to access all the http request data.
- * HttpServerResponse holds the data for the http response, you can use this object to set the response headers and render the body of the response.
+ * HttpServerRequest holds the request headers and body and provides useful methods to access all the HTTP request data.
+ * HttpServerResponse holds the data for the HTTP response, you can use this object to set the response headers and render the body of the response.
 
-You can put information in the HttpServerContext by using the set method like this:
+You can put more information in the HttpServerContext by using the set method like this:
 
 ```java
     public boolean handle(HttpServerContext context) throws IOException
@@ -118,7 +118,7 @@ You can put information in the HttpServerContext by using the set method like th
     }
 ```
 
-The the same handler or any other handler in the chain can use the get method to retrieve the MyData instance.
+The the same bridlet or any other bridlet in the chain can use the get method to retrieve the MyData instance.
 
 ```java
     public boolean handle(HttpServerContext context) throws IOException
@@ -131,7 +131,7 @@ The get method will return null if no instance of the class was put in the conte
 
 ## Configuration
 
-To configure bridje http you can create an **http.xml** file in the **etc** virtual folder the file.
+To configure Bridje HTTP you can create an **http.xml** file in the **etc** virtual folder the file.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -139,15 +139,19 @@ To configure bridje http you can create an **http.xml** file in the **etc** virt
     xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance'
     xmlns:http='http://www.bridje.org/schemas/http-server'
     xsi:schemaLocation='http://www.bridje.org/schemas/http-server http://repo1.maven.org/maven2/org/bridje/bridje-http/0.2.2/bridje-http-0.2.2-config.xsd'>
+    <!-- The server name, returned in the Server header -->
     <http:name>My Server</http:name>
+    <!-- HTTP server port -->
     <http:port>8080</http:port>
     <!-- Listen on all ips -->
     <http:listen></http:listen>
 </http:http>
 ```
 
-The framework specs that the http.xml file is in the etc virtual folder you can mount any folder to the etc virtual folder at runtime like this:
+The framework specs that the **/etc/http.xml** virtual file exists. You can mount any folder to the etc virtual folder at runtime.
 
 ```java
-Ioc.context().find(VfsService.class).mountFile("/etc", new File("path/to/my/config/folder"));
+new VFile("/etc").mount(new FileSource("path/to/my/config/folder"));
 ```
+
+If the file does not exists the HTTP server will take the default configuration and run on the 8080 port listening to all ips.
