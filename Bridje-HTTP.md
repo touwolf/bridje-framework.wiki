@@ -89,9 +89,9 @@ class MyBridlet2 implements HttpBridlet
 In this example MyBridlet1 has a priority of 1 and MyBridlet2 has priority of 2 so what this means is that **Brije IoC**
 will inject MyBridlet1 in the internal RootBridlet component provided by **Bridje HTTP**, and MyBridlet2 will be injected into MyBridlet1, so all the requests passed to this application will take this route.
 
-HTTP Request: RootHandler (Priority Integer.MIN_VALUE) -> Handler1  (Priority 1) -> Handler2  (Priority 2)
+HTTP Request: RootHandler (Priority Integer.MIN_VALUE) -> MyBridlet1  (Priority 1) -> MyBridlet2  (Priority 2)
 
-You can add as many bridlets as you wish, but take care of the @Priority annotation, the value you put in it will decide the order in witch the bridlets will be chained. To avoid two bridlets having the same priority, witch can cause that one of then is no injected, we advise you put numbers more separated 10, 20, 30. The priority value must be greater than 0 and can be up to Integer.MAX_VALUE.
+You can add as many bridlets as you wish, but take care of the @Priority annotation, the value you put in it will decide the order in witch the bridlets will be chained. To avoid two bridlets having the same priority, witch can cause that one of then is no injected, we advise you put spread the numbers, (ex: 10, 20, 30). The priority value can be any int number.
 
 ## HttpServerContext 
 
