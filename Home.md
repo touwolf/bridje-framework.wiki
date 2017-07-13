@@ -18,9 +18,8 @@ Welcome to the Bridje Framework wiki!
 
 * HTTP Config [http://repo1.maven.org/maven2/org/bridje/bridje-http/0.4.0/bridje-http-0.4.0-config.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-http/0.4.0/bridje-http-0.4.0-config.xsd)
 * JDBC Config [http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.4.0/bridje-jdbc-0.4.0-config.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.4.0/bridje-jdbc-0.4.0-config.xsd)
-* ORM Model [http://repo1.maven.org/maven2/org/bridje/bridje-orm/0.4.0/bridje-orm-0.4.0-model.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-orm/0.4.0/bridje-orm-0.4.0-model.xsd)
-* ORM Custom Data Types [http://repo1.maven.org/maven2/org/bridje/bridje-orm/0.4.0/bridje-orm-0.4.0-datatypes.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-orm/0.4.0/bridje-orm-0.4.0-datatypes.xsd)
-* Web UISuite [http://repo1.maven.org/maven2/org/bridje/bridje-web/0.4.0/bridje-web-0.4.0-theme.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-web/0.4.0/bridje-web-0.4.0-theme.xsd)
+* ORM Model [http://repo1.maven.org/maven2/org/bridje/bridje-orm-srcgen/0.4.0/bridje-orm-srcgen-0.4.0-model.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-orm-srcgen/0.4.0/bridje-orm-srcgen-0.4.0-model.xsd)
+* Web UISuite [http://repo1.maven.org/maven2/org/bridje/bridje-web-srcgen/0.4.0/bridje-web-srcgen-0.4.0-uisuite.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-web-srcgen/0.4.0/bridje-web-srcgen-0.4.0-uisuite.xsd)
 
 ## Framework Structure
 
