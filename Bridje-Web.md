@@ -1,5 +1,3 @@
-# Bridje Web
-
 Bridje Web can be used with maven from central repository.
 
 ```xml
