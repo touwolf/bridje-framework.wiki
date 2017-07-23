@@ -30,7 +30,7 @@ Although the advantages and disadvantages of this philosophy can be debated wide
 
 ## Creating UISuite graphical interface suites.
 
-The creation of a *UISuite* is usually a long and complex process, which requires understanding several techniques and mechanisms that provide the framework in addition to the template languages used. Bridje Web exclusively uses **freemarker**: [http://freemarker.org/](http://freemarker.org/). The process of creating a suite of components is as follows.
+The creation of a *UISuite* is usually a long and complex process, which requires understanding several techniques and mechanisms that provide the framework in addition to the template languages used. Bridje Web exclusively uses [Freemarker](http://freemarker.org/). The process of creating a suite of components is as follows.
 
 * [[Create a project with maven]]
 * [[Suite Specification]]
