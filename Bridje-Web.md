@@ -27,3 +27,7 @@ Bridje Web provides a two common approaches to creating web applications, which 
   * Using expressions that dictate exactly the type of *URL* that a given method is layers handle.
 
 Although the advantages and disadvantages of this philosophy can be debated widely, it is evident that these precepts are not at all wrong. Separation, abstraction and reuse are undoubtedly practical that are very much in line with the development of software in general and with object-oriented development in particular.
+
+## Creating UISuite graphical interface suites.
+
+The creation of a *UISuite* is usually a long and complex process, which requires understanding several techniques and mechanisms that provide the framework in addition to the template languages used. Bridje Web exclusively uses **freemarker**: [http://freemarker.org/](http://freemarker.org/). The process of creating a suite of components is as follows.
