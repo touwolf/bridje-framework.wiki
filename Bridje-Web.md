@@ -6,7 +6,7 @@ Bridje Web can be used with maven from central repository.
         <dependency>
             <groupId>org.bridje</groupId>
             <artifactId>bridje-web</artifactId>
-            <version>0.3.0</version>
+            <version>${bridje.version}</version>
         </dependency>
         ....
     </dependencies>
