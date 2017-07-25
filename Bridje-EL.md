@@ -12,7 +12,7 @@ Now we will focus our attention in  **Bridje-EL API**. **Bridje-EL API** makes u
         <dependency>
             <groupId>org.bridje</groupId>
             <artifactId>bridje-el</artifactId>
-            <version>0.3.0</version>
+            <version>${bridje.version}</version>
         </dependency>
         ....
     </dependencies>
