@@ -20,6 +20,7 @@ Welcome to the Bridje Framework wiki!
 * JDBC Config http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.4.1/bridje-jdbc-0.4.1-config.xsd
 * ORM Model http://repo1.maven.org/maven2/org/bridje/bridje-orm-srcgen/0.4.1/bridje-orm-srcgen-0.4.1-model.xsd
 * Web UISuite http://repo1.maven.org/maven2/org/bridje/bridje-web-srcgen/0.4.1/bridje-web-srcgen-0.4.1-uisuite.xsd
+* JFx Model http://repo1.maven.org/maven2/org/bridje/bridje-jfx-srcgen/0.4.1/bridje-jfx-srcgen-0.4.1-model.xsd
 
 ## Framework Structure
 
