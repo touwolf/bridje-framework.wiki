@@ -10,9 +10,13 @@ Welcome to the Bridje Framework wiki!
 *  [[Bridje ORM|Bridje-ORM]] Hibernate, JPA like Object Relational Mapping Framework.
 *  [[Bridje EL|Bridje-EL]] Java Unified Expression Language integration with Bridje to support web views.
 *  [[Bridje Web|Bridje-Web]] A Model-View-Controller and Components Framework for Web Applications.
+*  [[Bridje JFx|Bridje-JFx]] A JavaFx utilities API.
 
 ## Maven Plugin
 *  [[Bridje Maven Plugin|Bridje-Maven-Plugin]] Code Generation and Tools.
+*  [[Bridje ORM SrcGen|Bridje-ORM-SrcGen]] Source generation for [[Bridje ORM|Bridje-ORM]] API
+*  [[Bridje Web SrcGen|Bridje-Web-SrcGen]] Source generation for [[Bridje Web|Bridje-Web]] API
+*  [[Bridje JFx SrcGen|Bridje-JFx-SrcGen]] Source generation for [[Bridje JFx|Bridje-JFx]] API
 
 ## XML Schemas
 
