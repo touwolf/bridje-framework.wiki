@@ -20,7 +20,7 @@ In object-oriented programming, there are several basic techniques to implement 
         <dependency>
             <groupId>org.bridje</groupId>
             <artifactId>bridje-ioc</artifactId>
-            <version>0.3.0</version>
+            <version>${bridje.version}</version>
         </dependency>
         ....
     </dependencies>
