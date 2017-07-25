@@ -16,10 +16,10 @@ Welcome to the Bridje Framework wiki!
 
 ## XML Schemas
 
-* HTTP Config [http://repo1.maven.org/maven2/org/bridje/bridje-http/0.4.1/bridje-http-0.4.1-config.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-http/0.4.1/bridje-http-0.4.1-config.xsd)
-* JDBC Config [http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.4.1/bridje-jdbc-0.4.1-config.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.4.1/bridje-jdbc-0.4.1-config.xsd)
-* ORM Model [http://repo1.maven.org/maven2/org/bridje/bridje-orm-srcgen/0.4.1/bridje-orm-srcgen-0.4.1-model.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-orm-srcgen/0.4.1/bridje-orm-srcgen-0.4.1-model.xsd)
-* Web UISuite [http://repo1.maven.org/maven2/org/bridje/bridje-web-srcgen/0.4.1/bridje-web-srcgen-0.4.1-uisuite.xsd] (http://repo1.maven.org/maven2/org/bridje/bridje-web-srcgen/0.4.1/bridje-web-srcgen-0.4.1-uisuite.xsd)
+* HTTP Config http://repo1.maven.org/maven2/org/bridje/bridje-http/0.4.1/bridje-http-0.4.1-config.xsd
+* JDBC Config http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.4.1/bridje-jdbc-0.4.1-config.xsd
+* ORM Model http://repo1.maven.org/maven2/org/bridje/bridje-orm-srcgen/0.4.1/bridje-orm-srcgen-0.4.1-model.xsd
+* Web UISuite http://repo1.maven.org/maven2/org/bridje/bridje-web-srcgen/0.4.1/bridje-web-srcgen-0.4.1-uisuite.xsd
 
 ## Framework Structure
 
