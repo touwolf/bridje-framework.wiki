@@ -20,11 +20,11 @@ Welcome to the Bridje Framework wiki!
 
 ## XML Schemas
 
-* HTTP Config http://repo1.maven.org/maven2/org/bridje/bridje-http/0.4.1/bridje-http-0.4.1-config.xsd
-* JDBC Config http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.4.1/bridje-jdbc-0.4.1-config.xsd
-* ORM Model http://repo1.maven.org/maven2/org/bridje/bridje-orm-srcgen/0.4.1/bridje-orm-srcgen-0.4.1-model.xsd
-* Web UISuite http://repo1.maven.org/maven2/org/bridje/bridje-web-srcgen/0.4.1/bridje-web-srcgen-0.4.1-uisuite.xsd
-* JFx Model http://repo1.maven.org/maven2/org/bridje/bridje-jfx-srcgen/0.4.1/bridje-jfx-srcgen-0.4.1-model.xsd
+* HTTP Config http://repo1.maven.org/maven2/org/bridje/bridje-http/0.4.2/bridje-http-0.4.2-config.xsd
+* JDBC Config http://repo1.maven.org/maven2/org/bridje/bridje-jdbc/0.4.2/bridje-jdbc-0.4.2-config.xsd
+* ORM Model http://repo1.maven.org/maven2/org/bridje/bridje-orm-srcgen/0.4.2/bridje-orm-srcgen-0.4.2-model.xsd
+* Web UISuite http://repo1.maven.org/maven2/org/bridje/bridje-web-srcgen/0.4.2/bridje-web-srcgen-0.4.2-uisuite.xsd
+* JFx Model http://repo1.maven.org/maven2/org/bridje/bridje-jfx-srcgen/0.4.2/bridje-jfx-srcgen-0.4.2-model.xsd
 
 ## Framework Structure
 
