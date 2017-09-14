@@ -29,4 +29,4 @@ Welcome to the Bridje Framework wiki!
 
 ## Framework Structure
 
-<img src="http://bridje.github.io/bridje-framework/bridje-apis.svg">
+<img src="http://touwolf.github.io/bridje-framework/bridje-apis.svg">
