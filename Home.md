@@ -1,4 +1,4 @@
-<img src="http://bridje.github.io/bridje-framework/bridje-logo.svg" width="256" height="100">
+<img src="http://touwolf.github.io/bridje-framework/bridje-logo.svg" width="256" height="100">
 
 Welcome to the Bridje Framework wiki!
 
